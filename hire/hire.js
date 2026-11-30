@@ -44,6 +44,17 @@ if (optiPlay) optiPlay.addEventListener("click", () => {
   video.focus();
 });
 
+// Clips banner: muted loops that only play while on screen (saves data on phones).
+// Reduced-motion visitors keep the still posters.
+const clips = [...document.querySelectorAll(".clip video")];
+if (clips.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) e.target.play().catch(() => {});
+    else e.target.pause();
+  }), { threshold: 0.4 });
+  clips.forEach((c) => seen.observe(c));
+}
+
 sound.addEventListener("click", () => {
   touched = true;
   if (reel.muted) unmute();
