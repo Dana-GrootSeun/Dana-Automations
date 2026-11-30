@@ -70,8 +70,21 @@
 <section class="work" id="work" aria-labelledby="work-h">
   <h2 id="work-h">Proof, not promises</h2>
 
+  <!-- Each banner reads top to bottom: number + title, facts, then the visual, then the action. -->
+
   <!-- 01: stock system. Screens are real iPad screenshots from the app (30 Oct 2026). -->
-  <article class="case feature mint">
+  <article class="case feature">
+    <header class="case-head">
+      <p class="idx">01 / 04</p>
+      <h3>Stock system</h3>
+    </header>
+    <div class="case-info">
+      <dl class="meta">
+        <div><dt>Type</dt><dd>iPad app for the front desk, designed and built by me</dd></div>
+        <div><dt>Features</dt><dd>Barcode stock checks, price list, manager mode, shareable reports</dd></div>
+      </dl>
+      <p>I spotted a stock-tracking problem at Virgin Active Lourensford and built a stock management system for it.</p>
+    </div>
     <figure class="frame grid-bg">
       <figcaption class="fig">FIG. 01 · Stock system</figcaption>
       <div class="tabs">
@@ -80,34 +93,35 @@
         <img class="tab" src="work/stock-report.webp" alt="Saved daily stock check report, ready to share as an image or PDF" width="866" height="600" loading="lazy" decoding="async">
       </div>
     </figure>
-    <div class="case-text">
-      <p class="idx"><span class="sq" aria-hidden="true"></span>01 / 04</p>
-      <h3>Stock system</h3>
-      <dl class="meta">
-        <div><dt>Type</dt><dd>iPad app for the front desk, designed and built by me</dd></div>
-        <div><dt>Features</dt><dd>Barcode stock checks, price list, manager mode, shareable reports</dd></div>
-      </dl>
-      <p>I spotted a stock-tracking problem at Virgin Active Lourensford and built a stock management system for it.</p>
-      <details class="more">
-        <summary>View case <span aria-hidden="true">→</span></summary>
-        <div class="case-body">
-          <div class="stats">
-            <div><b>62</b><span>Items in the price list</span></div>
-            <div><b>11</b><span>Products in each stock check</span></div>
-            <div><b>2</b><span>Checks a day, morning and closing</span></div>
-          </div>
-          <div class="gcr">
-            <div><h4>The problem</h4><p>Stock at Virgin Active Lourensford was hard to keep track of, so I looked for a fix instead of working around it.</p></div>
-            <div><h4>What I built</h4><p>Staff count store and office stock for each product. The app adds them up and shows any difference against the till.</p></div>
-            <div><h4>The output</h4><p>Every check is saved with who did it and when, and can be shared as an image or PDF.</p></div>
-          </div>
+    <details class="more">
+      <summary class="cbtn primary"><span class="when-closed">View case</span><span class="when-open">Hide case</span></summary>
+      <div class="case-body">
+        <div class="stats">
+          <div><b>62</b><span>Items in the price list</span></div>
+          <div><b>11</b><span>Products in each stock check</span></div>
+          <div><b>2</b><span>Checks a day, morning and closing</span></div>
         </div>
-      </details>
-    </div>
+        <div class="gcr">
+          <div><h4>The problem</h4><p>Stock at Virgin Active Lourensford was hard to keep track of, so I looked for a fix instead of working around it.</p></div>
+          <div><h4>What I built</h4><p>Staff count store and office stock for each product. The app adds them up and shows any difference against the till.</p></div>
+          <div><h4>The output</h4><p>Every check is saved with who did it and when, and can be shared as an image or PDF.</p></div>
+        </div>
+      </div>
+    </details>
   </article>
 
   <div class="pair">
-    <article class="case coral">
+    <article class="case">
+      <header class="case-head">
+        <p class="idx">02 / 04</p>
+        <h3>Launch film for Opti</h3>
+      </header>
+      <div class="case-info">
+        <dl class="meta">
+          <div><dt>Type</dt><dd>Promo video · 30s · made in code with AI</dd></div>
+        </dl>
+        <p>A launch film for Opti's health and fitness range: the story, motion, product shots and sound, all made in code.</p>
+      </div>
       <figure class="frame">
         <figcaption class="fig">FIG. 02 · Promo film</figcaption>
         <div class="strip" id="opti-strip">
@@ -120,51 +134,51 @@
           <video src="opti-launch-film.mp4" poster="opti-poster.jpg" controls playsinline preload="none" aria-label="30-second launch film for Opti"></video>
         </div>
       </figure>
-      <p class="idx"><span class="sq" aria-hidden="true"></span>02 / 04</p>
-      <h3>Launch film for Opti</h3>
-      <dl class="meta">
-        <div><dt>Type</dt><dd>Promo video · 30s · made in code with AI</dd></div>
-      </dl>
-      <button class="link" type="button" id="opti-play">Watch the film <span aria-hidden="true">→</span></button>
+      <button class="cbtn" type="button" id="opti-play">Watch the film</button>
     </article>
 
-    <!-- 03: stills from the clips already shown on /clipify/. -->
-    <article class="case blue">
-      <figure class="frame">
+    <!-- Muted loops, played only while on screen (hire.js). Clips from Cape Hobby streams. -->
+    <article class="case">
+      <header class="case-head">
+        <p class="idx">03 / 04</p>
+        <h3>Clips for streamers</h3>
+      </header>
+      <div class="case-info">
+        <dl class="meta">
+          <div><dt>Type</dt><dd>TikTok, Reels, Shorts</dd></div>
+        </dl>
+        <p>An AI pipeline I set up finds the best moments in long streams, reframes them to vertical and adds word-by-word captions.</p>
+      </div>
+      <figure class="frame frame-clips">
         <figcaption class="fig">FIG. 03 · Short-form clips</figcaption>
-        <!-- Muted loops, played only while on screen (hire.js). Clips from Cape Hobby streams. -->
         <div class="clips">
           <div class="clip"><video src="work/clip-mark-pack.mp4" poster="work/clip-mark-pack.webp" muted loop playsinline preload="none" aria-label="Vertical clip: a wall of Pokémon packs and one being opened"></video><span class="tag">9:16 · 5s</span></div>
           <div class="clip"><video src="work/clip-mark-card.mp4" poster="work/clip-mark-card.webp" muted loop playsinline preload="none" aria-label="Vertical clip: a Psycho Gundam Mk-II card"></video><span class="tag">9:16 · 5s</span></div>
           <div class="clip"><video src="work/clip-mark-wheel.mp4" poster="work/clip-mark-wheel.webp" muted loop playsinline preload="none" aria-label="Vertical clip: the Cape Hobby prize wheel spinning"></video><span class="tag">9:16 · 5s</span></div>
         </div>
       </figure>
-      <p class="idx"><span class="sq" aria-hidden="true"></span>03 / 04</p>
-      <h3>Clips for streamers</h3>
-      <dl class="meta">
-        <div><dt>Type</dt><dd>TikTok, Reels, Shorts</dd></div>
-      </dl>
-      <p>An AI pipeline I set up finds the best moments in long streams, reframes them to vertical and adds word-by-word captions.</p>
-      <a href="/clipify/">See the clips <span aria-hidden="true">→</span></a>
+      <a class="cbtn" href="/clipify/">See the clips</a>
     </article>
   </div>
 
-  <article class="case feature flip white">
-    <figure class="frame">
-      <figcaption class="fig">FIG. 04 · Live website</figcaption>
-      <img class="shot" src="work/site-home.webp" alt="The Side Mission Studio homepage" width="960" height="600" loading="lazy" decoding="async">
-    </figure>
-    <div class="case-text">
-      <p class="idx"><span class="sq" aria-hidden="true"></span>04 / 04</p>
+  <article class="case feature">
+    <header class="case-head">
+      <p class="idx">04 / 04</p>
       <h3>Side Mission Studio</h3>
+    </header>
+    <div class="case-info">
       <dl class="meta">
         <div><dt>Type</dt><dd>My own small-business site</dd></div>
         <div><dt>Built</dt><dd>Hand-coded, working contact form, security headers, Cloudflare</dd></div>
       </dl>
-      <div class="links">
-        <a href="/">Visit the site <span aria-hidden="true">→</span></a>
-        <a href="https://github.com/Dana-GrootSeun/Dana-Automations" target="_blank" rel="noopener">See the code <span aria-hidden="true">→</span></a>
-      </div>
+    </div>
+    <figure class="frame">
+      <figcaption class="fig">FIG. 04 · Live website</figcaption>
+      <img class="shot" src="work/site-home.webp" alt="The Side Mission Studio homepage" width="960" height="600" loading="lazy" decoding="async">
+    </figure>
+    <div class="links">
+      <a class="cbtn" href="/">Visit the site</a>
+      <a class="cbtn" href="https://github.com/Dana-GrootSeun/Dana-Automations" target="_blank" rel="noopener">See the code</a>
     </div>
   </article>
 </section>
@@ -173,9 +187,9 @@
 
   <h2>What I'd do for your team</h2>
   <ul class="do">
-    <li class="mint">Find the repetitive admin and automate it.</li>
-    <li class="coral">Build simple internal tools: stock, reports, dashboards.</li>
-    <li class="blue">Make clear content and promo videos about what you do.</li>
+    <li>Find the repetitive admin and automate it.</li>
+    <li>Build simple internal tools: stock, reports, dashboards.</li>
+    <li>Make clear content and promo videos about what you do.</li>
   </ul>
 
   <section class="cta">
