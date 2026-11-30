@@ -31,6 +31,19 @@ films.forEach((film) => film.addEventListener("play", () => {
   if (!reel.muted) { reel.muted = true; show(); }
 }));
 
+// Opti banner: the filmstrip swaps for the real player on "Watch the film".
+const optiPlay = document.getElementById("opti-play");
+if (optiPlay) optiPlay.addEventListener("click", () => {
+  const strip = document.getElementById("opti-strip");
+  const wrap = document.getElementById("opti-film");
+  const video = wrap.querySelector("video");
+  strip.hidden = true;
+  wrap.hidden = false;
+  optiPlay.hidden = true;
+  video.play().catch(() => {});
+  video.focus();
+});
+
 sound.addEventListener("click", () => {
   touched = true;
   if (reel.muted) unmute();

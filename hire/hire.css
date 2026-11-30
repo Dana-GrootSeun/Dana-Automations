@@ -110,15 +110,107 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
 .cta .actions { margin: 16px 0 18px; }
 
 h2 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); font-weight: 500; margin-bottom: 14px; }
-.proof { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 36px; }
-.card { border: 1px solid var(--border); background: var(--card); border-radius: 14px; padding: 18px; border-left: 3px solid var(--accent); }
-.card .num { font-size: clamp(26px, 8vw, 34px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--accent); overflow-wrap: anywhere; }
-.card h3 { font-size: 17px; margin: 8px 0 6px; }
-.card p { color: #bdbdbd; font-size: 14.5px; text-wrap: pretty; }
-.film { margin-top: 14px; }
-.film video { display: block; width: 100%; aspect-ratio: 1; border-radius: 10px; background: #0b0d12; }
-.film figcaption { font-family: var(--mono); font-size: 12px; color: var(--gray); margin-top: 8px; overflow-wrap: anywhere; }
-.card a { color: var(--white); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; }
+.wrap.top { padding-bottom: 0; }
+.certs { color: #a8a8a8; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+.certs::before { content: ""; flex: 0 0 9px; height: 9px; background: var(--blue); }
+
+/* Work: numbered "FIG." banners, each with a real visual. Wider than the text column. */
+.work {
+  max-width: 1240px; margin: 8px auto 56px; padding: 0 var(--gutter);
+  display: grid; gap: clamp(20px, 3vw, 32px);
+}
+.work > h2 { margin-bottom: -6px; }
+.case { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.frame {
+  position: relative; border: 1px solid var(--border-strong); background: #0b0b0c;
+  padding: 44px 16px 16px; overflow: hidden; min-width: 0;
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.fig { position: absolute; top: 14px; left: 16px; font: 12px/1 var(--mono); color: #bdbdbd; letter-spacing: 0.02em; }
+.idx { display: flex; align-items: center; gap: 10px; font: 13px/1 var(--mono); color: #bdbdbd; }
+.sq { width: 12px; height: 12px; background: var(--accent); flex: 0 0 12px; }
+.case h3 { font-size: clamp(28px, 4vw, 52px); line-height: 1; font-weight: 800; letter-spacing: -0.035em; }
+.case p { color: #bdbdbd; font-size: 15px; text-wrap: pretty; max-width: 52ch; }
+.meta { display: grid; border-top: 1px solid var(--border-strong); }
+.meta div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-strong); font-size: 14.5px; }
+.meta dt { color: var(--white); font-weight: 600; }
+.meta dd { color: #c9c9c9; }
+.case a, .link, .more summary {
+  color: var(--white); font: 600 16px var(--sans); background: none; border: 0; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; justify-self: start;
+  text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px;
+}
+.links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+
+/* 01: three phones fanned out */
+.phones { display: flex; justify-content: center; align-items: center; padding: 12px 0 8px; }
+.phone {
+  width: min(30%, 200px); aspect-ratio: 9 / 19; border-radius: 22px; border: 2px solid #3a3a3d;
+  background: #141416; overflow: hidden; position: relative;
+}
+.phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.phone:nth-child(1) { transform: rotate(-7deg) translate(18%, 6%); }
+.phone:nth-child(2) { z-index: 1; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+.phone:nth-child(3) { transform: rotate(7deg) translate(-18%, 6%); }
+
+/* 02: filmstrip that swaps for the player */
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.strip img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+.film video { display: block; width: 100%; aspect-ratio: 1; background: #0b0d12; }
+
+/* Both banners in the pair get the same frame shape, content centred. */
+.pair .frame { aspect-ratio: 16 / 11; display: flex; align-items: center; justify-content: center; }
+.pair .strip, .pair .film { width: 100%; }
+.pair .film video { max-height: 100%; aspect-ratio: auto; height: 100%; object-fit: contain; }
+.pair .film:not([hidden]) { height: 100%; }
+
+/* 03: vertical clip frames */
+.clips { display: flex; justify-content: center; gap: 6px; height: 100%; }
+.clip { height: 100%; aspect-ratio: 9 / 16; background: #141416; position: relative; overflow: hidden; }
+.clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 04: site screenshot */
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+
+/* Opened case */
+.more summary { list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more[open] summary span { transform: rotate(90deg); }
+.more summary span { transition: transform 160ms ease-out; }
+.case-body { display: grid; gap: 20px; padding-top: 10px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--border-strong); }
+.stats div { padding: 14px 12px; display: grid; gap: 4px; }
+.stats div + div { border-left: 1px solid var(--border-strong); }
+.stats b { font-size: clamp(32px, 4vw, 48px); line-height: 1; letter-spacing: -0.03em; }
+.stats span { color: var(--gray); font-size: 13px; }
+.gcr { display: grid; gap: 16px; }
+.gcr h4 { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--white); padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border-strong); }
+.gcr p { font-size: 14.5px; }
+
+/* Placeholders: obvious on purpose so nothing ships half-done. */
+.todo { outline: 1px dashed #f5c542; outline-offset: -1px; }
+.phone.todo span, .clip.todo span {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 10px;
+  text-align: center; font: 11px/1.3 var(--mono); color: #f5c542;
+}
+p.todo { color: #f5c542; }
+
+.pair { display: grid; gap: clamp(20px, 3vw, 32px); }
+@media (min-width: 760px) {
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .feature { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 48px; align-items: center; }
+  .feature.flip .frame { order: 2; }
+  .feature .phones { padding: 28px 0 20px; }
+}
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .more summary span { transition: none; } }
 
 .do { list-style: none; display: grid; gap: 10px; margin-bottom: 36px; }
 .do li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }

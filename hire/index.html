@@ -42,6 +42,7 @@
     <div class="hero-text">
       <p class="lede">Looking for a full-time role where I can automate the busywork and make the content. Proof below.</p>
       <p class="avail">Available from January 2027 · Cape Town or remote · Open to startups &amp; creative teams</p>
+      <p class="certs">IBM AI Engineering Professional Certificate · Google AI Essentials</p>
     </div>
   </div>
   <div class="reel">
@@ -53,7 +54,8 @@
   </div>
 </section>
 
-<main class="wrap">
+<main>
+<div class="wrap top">
 
   <div class="actions">
     <a class="btn primary full" href="dana-theron.vcf" download><svg aria-hidden="true"><use href="#i-add"/></svg>Save my contact</a>
@@ -63,40 +65,112 @@
     <a class="btn" href="Dana-Theron-CV.pdf" download><svg aria-hidden="true"><use href="#i-dl"/></svg>Download CV</a>
   </div>
 
-  <h2 id="work">Proof, not promises</h2>
-  <div class="proof">
-    <article class="card pink">
-      <div class="num">Promo videos</div>
-      <h3>Launch films and ads for businesses</h3>
-      <p>Short promotional videos made in code with AI: the story, motion, product shots and sound. Like this 30-second launch film for Opti's health &amp; fitness range.</p>
-      <figure class="film">
-        <video src="opti-launch-film.mp4" poster="opti-poster.jpg" controls playsinline preload="none" aria-label="30-second launch film for Opti"></video>
-        <figcaption>// Launch film for Opti · 30s · made in code</figcaption>
+</div>
+
+<section class="work" id="work" aria-labelledby="work-h">
+  <h2 id="work-h">Proof, not promises</h2>
+
+  <!-- 01: stock system. TODO(Dana): swap the three .phone placeholders for real screenshots
+       (hire/work/stock-search.webp, stock-count.webp, stock-report.webp). -->
+  <article class="case feature mint">
+    <figure class="frame grid-bg">
+      <figcaption class="fig">FIG. 01 · Stock system</figcaption>
+      <div class="phones">
+        <div class="phone todo"><span>Screenshot: barcode search</span></div>
+        <div class="phone todo"><span>Screenshot: shift stock count</span></div>
+        <div class="phone todo"><span>Screenshot: PDF report</span></div>
+      </div>
+    </figure>
+    <div class="case-text">
+      <p class="idx"><span class="sq" aria-hidden="true"></span>01 / 04</p>
+      <h3>Stock system</h3>
+      <dl class="meta">
+        <div><dt>Type</dt><dd>Internal tool I designed and built</dd></div>
+        <div><dt>Features</dt><dd>Barcode search, shift counts, manager logbook, PDF reports</dd></div>
+      </dl>
+      <p>I spotted a stock-tracking problem at Virgin Active Lourensford and built a stock management system for it.</p>
+      <details class="more">
+        <summary>View case <span aria-hidden="true">→</span></summary>
+        <div class="case-body">
+          <!-- TODO(Dana): real numbers only. Delete this strip if you don't have them. -->
+          <div class="stats todo">
+            <div><b>00</b><span>Products tracked</span></div>
+            <div><b>00</b><span>Staff using it</span></div>
+            <div><b>00</b><span>Counts a week</span></div>
+          </div>
+          <div class="gcr">
+            <div><h4>The problem</h4><p>Stock at Virgin Active Lourensford was hard to keep track of, so I looked for a fix instead of working around it.</p></div>
+            <div><h4>What I built</h4><p>Barcode search, shift stock counts, a manager logbook, PDF reports, price history and backups.</p></div>
+            <div><h4>The result</h4><p class="todo">TODO(Dana): one true line on what changed for the team.</p></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="case coral">
+      <figure class="frame">
+        <figcaption class="fig">FIG. 02 · Promo film</figcaption>
+        <div class="strip" id="opti-strip">
+          <img src="work/opti-2.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <img src="work/opti-9.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <img src="work/opti-16.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+          <img src="work/opti-24.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+        </div>
+        <div class="film" id="opti-film" hidden>
+          <video src="opti-launch-film.mp4" poster="opti-poster.jpg" controls playsinline preload="none" aria-label="30-second launch film for Opti"></video>
+        </div>
       </figure>
+      <p class="idx"><span class="sq" aria-hidden="true"></span>02 / 04</p>
+      <h3>Launch film for Opti</h3>
+      <dl class="meta">
+        <div><dt>Type</dt><dd>Promo video · 30s · made in code with AI</dd></div>
+      </dl>
+      <button class="link" type="button" id="opti-play">Watch the film <span aria-hidden="true">→</span></button>
     </article>
-    <article class="card mint">
-      <div class="num">Stock system</div>
-      <h3>A stock management app I designed and built</h3>
-      <p>Spotted a stock-tracking problem at Virgin Active Lourensford and built a stock management system for it: barcode search, shift stock counts, a manager logbook, PDF reports, price history and backups.</p>
-    </article>
-    <article class="card coral">
-      <div class="num">Short-form content</div>
-      <h3>Clips and videos for streamers</h3>
-      <p>I turn long streams into short-form clips for TikTok, Reels and Shorts, using an AI pipeline I set up: it finds the best moments, reframes them to vertical and adds word-by-word captions.</p>
-    </article>
-    <article class="card blue">
-      <div class="num">IBM AI certified</div>
-      <h3>AI Engineering Professional Certificate</h3>
-      <p>Machine learning, deep learning and Python, plus Google AI Essentials. I use AI every day to build real software, like the stock system above and the videos on this page.</p>
-      <a href="https://github.com/Dana-GrootSeun/Dana-Automations" target="_blank" rel="noopener">See my code on GitHub →</a>
-    </article>
-    <article class="card white">
-      <div class="num">Live website</div>
-      <h3>Side Mission Studio, a site I designed and built</h3>
-      <p>My own small-business automation site: hand-coded, with a working contact form, promo videos and security headers, deployed on Cloudflare.</p>
-      <a href="/">Visit the site →</a>
+
+    <!-- 03: TODO(Dana): swap the .clip placeholders for 3 vertical frames (hire/work/clip-1.webp ...)
+         from clips you're allowed to show. -->
+    <article class="case blue">
+      <figure class="frame">
+        <figcaption class="fig">FIG. 03 · Short-form clips</figcaption>
+        <div class="clips">
+          <div class="clip todo"><span>Clip frame</span></div>
+          <div class="clip todo"><span>Clip frame</span></div>
+          <div class="clip todo"><span>Clip frame</span></div>
+        </div>
+      </figure>
+      <p class="idx"><span class="sq" aria-hidden="true"></span>03 / 04</p>
+      <h3>Clips for streamers</h3>
+      <dl class="meta">
+        <div><dt>Type</dt><dd>TikTok, Reels, Shorts</dd></div>
+      </dl>
+      <p>An AI pipeline I set up finds the best moments in long streams, reframes them to vertical and adds word-by-word captions.</p>
     </article>
   </div>
+
+  <article class="case feature flip white">
+    <figure class="frame">
+      <figcaption class="fig">FIG. 04 · Live website</figcaption>
+      <img class="shot" src="work/site-home.webp" alt="The Side Mission Studio homepage" width="960" height="600" loading="lazy" decoding="async">
+    </figure>
+    <div class="case-text">
+      <p class="idx"><span class="sq" aria-hidden="true"></span>04 / 04</p>
+      <h3>Side Mission Studio</h3>
+      <dl class="meta">
+        <div><dt>Type</dt><dd>My own small-business site</dd></div>
+        <div><dt>Built</dt><dd>Hand-coded, working contact form, security headers, Cloudflare</dd></div>
+      </dl>
+      <div class="links">
+        <a href="/">Visit the site <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/Dana-GrootSeun/Dana-Automations" target="_blank" rel="noopener">See the code <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<div class="wrap">
 
   <h2>What I'd do for your team</h2>
   <ul class="do">
@@ -118,6 +192,7 @@
     <div><b>Studying:</b> Sports Management degree (2nd year) · English &amp; Afrikaans</div>
   </div>
 
+</div>
 </main>
 </body>
 </html>
