@@ -175,10 +175,18 @@ h2 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-tra
 .strip img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
 .film video { display: block; width: 100%; aspect-ratio: 1; background: #0b0d12; }
 
-/* 03: vertical clips. Side by side when there's room; a swipeable row on phones. */
-.clips { display: flex; justify-content: center; gap: 8px; }
-.clip { flex: 0 0 auto; width: calc((100% - 16px) / 3); aspect-ratio: 9 / 16; background: #141416; position: relative; overflow: hidden; }
-.clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 03: vertical clips. Three equal grid columns on wider screens (a grid, not flex, so
+   Safari can't size a video by its intrinsic width); stacked and staggered on phones. */
+.clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: center; }
+.clip { width: 100%; aspect-ratio: 9 / 16; background: #141416; position: relative; overflow: hidden; border-radius: 10px; }
+.clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 759px) {
+  .frame-clips { padding: 52px 16px 20px; }
+  .clips { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .clip { width: 68%; justify-self: start; }
+  .clip:nth-child(2) { justify-self: end; }
+  .clip .tag { left: 8px; bottom: 8px; }
+}
 .clip .tag {
   position: absolute; left: 6px; bottom: 6px; padding: 3px 6px; background: rgba(0, 0, 0, 0.65);
   font: 10px/1 var(--mono); color: #d9d9d9; pointer-events: none;
@@ -214,9 +222,6 @@ h2 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-tra
   .pair .strip, .pair .film, .pair .clips { width: 100%; }
   .pair .film:not([hidden]) { height: 100%; }
   .pair .film video { height: 100%; aspect-ratio: auto; object-fit: contain; }
-  /* Size the clips by width so all three always fit; the frame is tall enough for them. */
-  .pair .clips { align-items: center; }
-  .pair .clip { width: calc((100% - 16px) / 3); height: auto; }
 }
 @media (min-width: 960px) {
   /* Wide banners: title left, facts right, then the visual full width below. */
