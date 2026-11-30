@@ -222,8 +222,9 @@ h2 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-tra
   .pair .strip, .pair .film, .pair .clips { width: 100%; }
   .pair .film:not([hidden]) { height: 100%; }
   .pair .film video { height: 100%; aspect-ratio: auto; object-fit: contain; }
-  .pair .clips { height: 100%; }
-  .pair .clip { width: auto; height: 100%; }
+  /* Size the clips by width so all three always fit; the frame is tall enough for them. */
+  .pair .clips { align-items: center; }
+  .pair .clip { width: calc((100% - 16px) / 3); height: auto; }
 }
 @media (min-width: 960px) {
   /* Wide banners: title left, facts right, then the visual full width below. */
