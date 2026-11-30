@@ -183,14 +183,6 @@ h2 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-tra
   position: absolute; left: 6px; bottom: 6px; padding: 3px 6px; background: rgba(0, 0, 0, 0.65);
   font: 10px/1 var(--mono); color: #d9d9d9; pointer-events: none;
 }
-@media (max-width: 759px) {
-  .clips {
-    justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 -16px; padding: 0 16px; scroll-padding: 0 16px; scrollbar-width: none;
-  }
-  .clips::-webkit-scrollbar { display: none; }
-  .clip { width: 62%; scroll-snap-align: start; }
-}
 
 /* 04: site screenshot */
 .shot { display: block; width: 100%; max-width: 960px; margin: 0 auto; height: auto; border: 1px solid var(--border); }
