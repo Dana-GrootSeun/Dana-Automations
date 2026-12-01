@@ -5,7 +5,10 @@ reminders, reports, spreadsheets, scheduling) and promo videos. Static site +
 Supabase backend for the contact form. Keep claims honest/early-stage; keep it cheap (free tiers).
 
 ## Stack & layout
-- Dark, minimal, Proxio-inspired. Hero = `assets/hero-orb.webp` (square, spins via CSS).
+- Warm dark theme (`--bg #12110e`). Hero = animated Side Mission Studio badge (`brand.css` + `brand.js`):
+  a mouse whose cord traces Table Mountain. Cord colour rotates teal → clay → jacaranda via `data-cord` on `<html>`.
+  Slogan under the badge: "Smarter systems. Less busywork."
+  Background = drifting brand-colour glows + `assets/contours.svg` (made by a one-off matplotlib script).
 - No build step, no framework, no dependencies. Edit HTML directly.
 
 ## Deploy

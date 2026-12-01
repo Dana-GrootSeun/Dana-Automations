@@ -1,0 +1,123 @@
+/* Side Mission Studio brand layer: logo font, cord colours, animated hero badge, background art.
+   Kept apart from styles.css so the logo can be lifted onto other pages. */
+
+@font-face {
+  font-family: "Outfit";
+  src: url("assets/fonts/outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Cord colours: --cord sits on the cream badge, --cord-glow on the dark page.
+   brand.js rotates data-cord on <html> every few seconds. */
+:root {
+  --badge: #f1eee7;
+  --ink: #1d1c19;
+  --cord: #1d7d78;       --cord-glow: #4fc1b8;   /* Atlantic Teal */
+}
+:root[data-cord="clay"]      { --cord: #b4472d; --cord-glow: #e3825e; } /* Cape Clay */
+:root[data-cord="jacaranda"] { --cord: #5f4a94; --cord-glow: #a68ce0; } /* Jacaranda */
+
+/* ---------- background: drifting colour glows + Table Mountain contour map ---------- */
+.bg-art { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg-art .glow {
+  position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
+  opacity: 0.22; will-change: transform;
+}
+.bg-art .g1 { background: radial-gradient(closest-side, #1d7d78, transparent); top: -30vmax; left: -22vmax; animation: drift-a 38s ease-in-out infinite alternate; }
+.bg-art .g2 { background: radial-gradient(closest-side, #b4472d, transparent); top: 25vh; right: -30vmax; animation: drift-b 46s ease-in-out infinite alternate; }
+.bg-art .g3 { background: radial-gradient(closest-side, #5f4a94, transparent); bottom: -38vmax; left: 15vw; animation: drift-c 52s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate(18vw, 22vh) scale(1.1); } }
+@keyframes drift-b { to { transform: translate(-20vw, -12vh) scale(0.92); } }
+@keyframes drift-c { to { transform: translate(14vw, -18vh) scale(1.08); } }
+.bg-art .contours {
+  position: absolute; inset: -6%;
+  background: url("assets/contours.svg") center / cover no-repeat;
+  opacity: 0.07;
+  animation: contour-drift 60s ease-in-out infinite alternate;
+}
+@keyframes contour-drift { to { transform: translate(-3%, 2%) rotate(1.5deg); } }
+
+/* ---------- paper-scroll ribbons (ribbons.js): fixed canvas, paper feeds along as you scroll ---------- */
+.ribbons { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+
+/* ---------- nav mark: the cord-and-mountain line in the current colour ---------- */
+.brand .brand-mark { width: 64px; height: 20px; flex: none; overflow: visible; }
+.brand .brand-mark path, .brand .brand-mark rect.body {
+  fill: none; stroke: var(--cord-glow); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round;
+  transition: stroke 0.9s ease;
+}
+
+/* ---------- hero badge ---------- */
+.hero-logo { position: relative; display: grid; place-items: center; padding: 56px 0 24px; }
+.hero-logo .orb-tilt { animation: none; }
+#smLogo { width: min(440px, 80vw); height: auto; display: block; overflow: visible; cursor: pointer; }
+#smLogo text { font-family: "Outfit", var(--sans); font-weight: 700; fill: var(--ink); }
+#smLogo .badge { fill: var(--badge); transform-box: fill-box; transform-origin: 50% 50%; }
+#smLogo .orbit {
+  fill: none; stroke: var(--cord-glow); stroke-width: 2.5; stroke-dasharray: 2 14; stroke-linecap: round;
+  opacity: 0.7; transform-box: fill-box; transform-origin: 50% 50%;
+  animation: orbit 40s linear infinite; transition: stroke 0.9s ease;
+}
+@keyframes orbit { to { transform: rotate(360deg); } }
+#smLogo .cable { fill: none; stroke: var(--cord); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.9s ease; }
+#smLogo .mouse { transform-box: fill-box; transform-origin: 0% 50%; }
+#smLogo .mouse .body, #smLogo .mouse .line { fill: none; stroke: var(--cord); stroke-linecap: round; transition: stroke 0.9s ease; }
+#smLogo .mouse .body { stroke-width: 6.5; }
+#smLogo .mouse .line { stroke-width: 4.8; }
+#smLogo .mouse .wheel { fill: var(--cord); transition: fill 0.9s ease; }
+#smLogo .write { stroke: var(--ink); stroke-width: 0; stroke-linejoin: round; }
+#smLogo .bounce { transform-box: fill-box; transform-origin: 50% 100%; }
+
+/* intro: badge grows, mouse pops, cord traces the mountain, words written, Studio bounces */
+#smLogo.play .badge { animation: sm-grow .6s cubic-bezier(.3,1.4,.5,1) both; }
+@keyframes sm-grow { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+#smLogo.play .mouse { opacity: 0; animation: sm-pop .45s cubic-bezier(.3,1.7,.5,1) .35s forwards, sm-wiggle .5s ease-in-out .8s 2; }
+@keyframes sm-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes sm-wiggle { 0%,100% { transform: none; } 30% { transform: rotate(-9deg); } 65% { transform: rotate(6deg); } }
+#smLogo.play .cable {
+  stroke-dasharray: var(--len); stroke-dashoffset: calc(var(--len) * -1);
+  animation: sm-cable 1.4s cubic-bezier(.55,0,.25,1) .85s forwards;
+}
+@keyframes sm-cable { to { stroke-dashoffset: 0; } }
+#smLogo.play .write {
+  fill-opacity: 0; stroke-width: 2.5; stroke-dasharray: 700; stroke-dashoffset: 700;
+  animation: sm-draw .85s cubic-bezier(.6,0,.3,1) forwards, sm-fill .35s ease-out forwards;
+  animation-delay: calc(2.2s + var(--i) * 90ms), calc(2.2s + var(--i) * 90ms + 600ms);
+}
+@keyframes sm-draw { to { stroke-dashoffset: 0; } }
+@keyframes sm-fill { to { fill-opacity: 1; stroke-width: 0; } }
+#smLogo.play .bounce { opacity: 0; animation: sm-drop .75s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay: calc(3.6s + var(--i) * 80ms); }
+@keyframes sm-drop {
+  0%   { opacity: 0; transform: translateY(-110px) scale(.9, 1.1); }
+  55%  { opacity: 1; transform: translateY(0) scale(1.12, .86); }
+  75%  { opacity: 1; transform: translateY(-12px) scale(.96, 1.05); }
+  100% { opacity: 1; transform: none; }
+}
+#smLogo .mouse.nudge { animation: sm-wiggle .6s ease-in-out; }
+
+/* slogan: arrives after "Studio" lands */
+.hero-logo .tagline {
+  margin-top: 28px; font-family: "Outfit", var(--sans); font-weight: 600;
+  font-size: clamp(18px, 2.4vw, 24px); letter-spacing: -0.01em; color: var(--white);
+}
+.hero-logo.go .tagline { animation: sm-tag .6s cubic-bezier(.23,1,.32,1) 4.3s both; }
+@keyframes sm-tag { from { opacity: 0; transform: translateY(10px); } }
+
+/* before the badge scrolls into view: hide the parts the intro draws in */
+.hero-logo.wait .tagline, .hero-logo.wait .mouse, .hero-logo.wait .letters { opacity: 0; }
+.hero-logo.wait .cable { stroke-dasharray: var(--len); stroke-dashoffset: calc(var(--len) * -1); }
+
+@media (max-width: 860px) {
+  .hero-logo { padding-top: 40px; }
+  .bg-art .glow { opacity: 0.18; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-art .glow, .bg-art .contours, #smLogo .orbit, .hero-logo .tagline { animation: none; }
+  #smLogo.play .badge, #smLogo.play .mouse, #smLogo.play .cable, #smLogo.play .write,
+  #smLogo.play .bounce, #smLogo .mouse.nudge {
+    animation: none; opacity: 1; fill-opacity: 1; stroke-dashoffset: 0;
+  }
+  #smLogo.play .write { stroke-width: 0; }
+}

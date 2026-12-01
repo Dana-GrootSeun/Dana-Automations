@@ -14,15 +14,8 @@ if (reducedMotion.matches || !('IntersectionObserver' in window)) {
   reveals.forEach((el) => io.observe(el));
 }
 
-// Hero orb video: hold the still frame for people who prefer reduced motion.
-const heroOrb = document.getElementById('heroOrb');
-if (heroOrb && reducedMotion.matches) {
-  heroOrb.removeAttribute('autoplay');
-  heroOrb.pause();
-}
-
-// Hero: gentle pointer parallax (mouse only, off for reduced motion).
-// The transform goes straight onto the orb: CSS variables on the parent would restyle every child per move.
+// Hero: gentle pointer parallax on the logo badge (mouse only, off for reduced motion).
+// The transform goes straight onto the wrapper: CSS variables on the parent would restyle every child per move.
 const heroVisual = document.getElementById('heroVisual');
 const orbTilt = heroVisual && heroVisual.querySelector('.orb-tilt');
 if (orbTilt) {

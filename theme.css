@@ -1,0 +1,117 @@
+/* Light "cream island" theme: cards match the logo badge, headings use the logo font,
+   and cards pop in with the same springy motion as the logo. Loaded after styles.css
+   and brand.css; remove its <link> in index.html to get the old dark cards back. */
+
+:root {
+  --bg: #2a2620;            /* lighter warm charcoal */
+  --white: #f6f3ec;         /* warm white for text on the dark background */
+  --gray: #bdb8ad;
+  --gray-dim: #a29d92;      /* >= 4.5:1 on --bg */
+  --cream: #f1eee7;         /* same cream as the logo badge */
+  --cream-2: #fbf9f4;
+  --ink-soft: #57534b;      /* body text on cream, >= 6:1 */
+  --line: rgba(29, 28, 25, 0.12);
+  --pop: cubic-bezier(.3, 1.55, .5, 1);
+  --sans: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+nav { background: rgba(42, 38, 32, 0.72); }
+@media (hover: none) { nav { background: rgba(42, 38, 32, 0.95); } }
+
+/* ---------- type: the logo's font everywhere except code ---------- */
+body { font-family: var(--sans); }
+h1, h2, h3, .stat .num, .plan .amt { font-family: var(--sans); font-weight: 700; letter-spacing: -0.025em; }
+.btn.solid { background: var(--cream); border-color: var(--cream); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .btn.solid:hover { background: #fff; } }
+
+/* ---------- cream islands ---------- */
+.shot, .scard, .step, .plan, .qa, .portrait {
+  background: var(--cream); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 24px;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+}
+.scard p, .step p, .plan li, .plan .lbl, .plan .amt small, .qa .ans p { color: var(--ink-soft); }
+.scard .price, .step .n { color: var(--cord); font-weight: 600; transition: color .9s ease; }
+.plan li b, .scard h3, .step h3 { color: var(--ink); }
+.plan li::before { color: var(--cord); transition: color .9s ease; }
+
+/* automation "pipeline" cards */
+.pipeflow { color: var(--ink-soft); }
+.pipeflow .node { background: var(--cream-2); border: 1px solid var(--line); color: var(--ink); box-shadow: 0 2px 0 var(--line); }
+.pipeflow .node::after {
+  border: 2px solid var(--cord);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cord) 40%, transparent);
+  transition: border-color .9s ease;
+}
+.pipeflow .ok { color: var(--cord); font-weight: 600; }
+.pipeflow .node:has(.ok), .pipeflow .node.ok { background: color-mix(in srgb, var(--cord) 12%, var(--cream-2)); }
+
+/* services */
+.scard .ico { background: var(--cream-2); border: 1px solid var(--line); box-shadow: 0 3px 0 var(--line); }
+.scard.featured, .plan.main { border: 2px solid var(--cord); transition: border-color .9s ease; }
+.plan.main { background: var(--cream-2); }
+
+/* FAQ */
+.qa button { color: var(--ink); }
+.qa .chev { color: var(--ink-soft); }
+
+/* about: cream card with the dark terminal sitting on it like a screen */
+.portrait { background: radial-gradient(circle at 50% 30%, #fff, var(--cream) 60%); }
+.portrait .term { box-shadow: 0 16px 30px -12px rgba(0,0,0,.5); }
+
+/* enquiry pop-up: cream too */
+dialog.enquiry { background: var(--cream); color: var(--ink); border-color: var(--line); }
+dialog.enquiry .intro, .enquiry label, .chooser-label, .dialog-status { color: var(--ink-soft); }
+.enquiry .consent, .enquiry .consent a { color: var(--ink-soft); }
+.enquiry input, .enquiry textarea { background: #fff; color: var(--ink); border-color: var(--line); }
+.dialog-close { background: var(--cream-2); color: var(--ink); border-color: var(--line); }
+.email-chooser { background: var(--cream-2); border-color: var(--line); }
+dialog.enquiry .btn { color: var(--ink); border-color: rgba(29,28,25,.22); background: transparent; }
+dialog.enquiry .btn.solid { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+dialog.enquiry .dialog-status.ok { color: #1d7d78; }
+dialog.enquiry .dialog-status.err { color: #b4472d; }
+
+/* videos: square + widescreen side by side at the same height (16:9 is 1.78x as wide) */
+.reel { grid-template-columns: 1fr 1.78fr; align-items: start; }
+@media (max-width: 860px) { .reel { grid-template-columns: 1fr; } }
+
+/* keyboard focus ring: white vanishes on cream, so use ink there */
+:is(dialog.enquiry, .qa, .scard, .project) :focus-visible,
+.scard:focus-visible, .project:focus-visible .shot { outline-color: var(--ink); }
+.scard:focus-visible { outline: 3px solid var(--cord-glow); outline-offset: 4px; }
+
+/* ---------- motion: springy pop-in, like the logo ---------- */
+@keyframes pop-in {
+  0%   { opacity: 0; transform: translateY(26px) scale(.9); }
+  60%  { opacity: 1; transform: translateY(-4px) scale(1.03); }
+  100% { opacity: 1; transform: none; }
+}
+.js .reveal { opacity: 0; transform: translateY(26px) scale(.9); transition: none; }
+.js .reveal.in { opacity: 1; transform: none; animation: pop-in .7s var(--pop) backwards; }
+/* cards in a row pop one after another */
+.js :is(.projects, .cards) > .reveal.in:nth-child(2) { animation-delay: .09s; }
+.js :is(.projects, .cards) > .reveal.in:nth-child(3) { animation-delay: .18s; }
+.js :is(.projects, .cards) > .reveal.in:nth-child(4) { animation-delay: .27s; }
+.js :is(.projects, .cards) > .reveal.in:nth-child(5) { animation-delay: .36s; }
+.js :is(.steps4, .plans).reveal.in > * { animation: pop-in .7s var(--pop) backwards; }
+.js :is(.steps4, .plans).reveal.in > :nth-child(2) { animation-delay: .09s; }
+.js :is(.steps4, .plans).reveal.in > :nth-child(3) { animation-delay: .18s; }
+.js :is(.steps4, .plans).reveal.in > :nth-child(4) { animation-delay: .27s; }
+
+/* hover: cards lift and tip slightly; icons wiggle like the logo's mouse.
+   Uses translate/rotate (not transform) so it doesn't fight the pop-in. */
+@media (hover: hover) and (pointer: fine) {
+  .shot, .scard, .step, .plan, .qa { transition: translate .35s var(--pop), rotate .35s var(--pop), box-shadow .35s ease, border-color .9s ease; }
+  .project:hover .shot, .scard:hover, .step:hover, .plan:hover {
+    translate: 0 -8px; rotate: -0.6deg;
+    box-shadow: 0 28px 50px -20px rgba(0, 0, 0, 0.6);
+  }
+  .scard:nth-child(even):hover, .step:nth-child(even):hover { rotate: 0.6deg; }
+  .qa:hover { translate: 0 -3px; border-color: var(--line); }
+  .scard:hover .ico { animation: sm-wiggle .6s ease-in-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .reveal.in, .js :is(.steps4, .plans).reveal.in > * { animation: none; transform: none; }
+  .scard:hover .ico { animation: none; }
+}

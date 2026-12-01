@@ -49,16 +49,26 @@
   ]
 }
 </script>
-<link rel="preload" as="image" href="assets/hero-orb-poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <script src="main.js" defer></script>
+<script src="brand.js" defer></script>
+<script src="ribbons.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<div class="bg-art" aria-hidden="true">
+  <span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span>
+  <span class="contours"></span>
+</div>
+<canvas class="ribbons" aria-hidden="true"></canvas>
+
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="avatar" aria-hidden="true"></span>Side Mission Studio</a>
+    <a class="brand" href="#top"><svg class="brand-mark" viewBox="330 30 620 130" aria-hidden="true"><path d="M345,120 C375,116 393,98 405,74 L417,50 L430,66 L448,40 L636,40 L655,72 C663,86 674,88 684,79 C693,70 700,56 711,57 C723,58 726,80 737,96 C762,128 812,128 858,124"/><rect class="body" x="858" y="99" width="84" height="50" rx="25"/></svg>Side Mission Studio</a>
     <div class="links">
       <a href="#work">Work</a>
       <a href="#videos">Videos</a>
@@ -79,14 +89,29 @@
       <a class="btn" href="#videos">See my videos</a>
     </div>
   </div>
-  <div class="blob-stage" id="heroVisual" aria-hidden="true">
+  <div class="hero-logo" id="heroVisual">
     <div class="orb-tilt">
-      <div class="orb-scroll">
-        <video class="orb" id="heroOrb" autoplay muted loop playsinline disablepictureinpicture preload="auto" poster="assets/hero-orb-poster.webp" width="720" height="720">
-          <source src="assets/hero-orb.mp4" type="video/mp4">
-        </video>
-      </div>
+      <svg id="smLogo" viewBox="0 0 600 600" role="img" aria-label="Side Mission Studio logo">
+        <circle class="orbit" cx="300" cy="300" r="300"/>
+        <circle class="badge" cx="300" cy="300" r="284"/>
+        <!-- A computer mouse whose cord traces Table Mountain: Devil's Peak, the table, Lion's Head -->
+        <g transform="translate(37,70) scale(0.52)">
+          <path class="cable" d="M70,132 C170,124 270,128 345,120 C375,116 393,98 405,74 L417,50 L430,66 L448,40 L636,40 L655,72 C663,86 674,88 684,79 C693,70 700,56 711,57 C723,58 726,80 737,96 C762,128 812,128 858,124"/>
+          <g class="mouse">
+            <rect class="body" x="858" y="99" width="84" height="50" rx="25"/>
+            <path class="line" d="M858,124 H888"/>
+            <path class="line" d="M892,101 C900,112 900,136 892,147"/>
+            <rect class="wheel" x="868" y="119" width="14" height="10" rx="5"/>
+          </g>
+        </g>
+        <g class="letters">
+          <text class="fallback" x="300" y="250" text-anchor="middle" font-size="112">Side</text>
+          <text class="fallback" x="300" y="365" text-anchor="middle" font-size="112">Mission</text>
+          <text class="fallback" x="300" y="480" text-anchor="middle" font-size="112">Studio</text>
+        </g>
+      </svg>
     </div>
+    <p class="tagline">Smarter systems. Less busywork.</p>
   </div>
 </header>
 
@@ -154,14 +179,6 @@
             <source src="assets/video/opti-nutrients.mp4" type="video/mp4">
           </video>
           <figcaption><strong>OptiGo — nutrients ad</strong><span>Widescreen 16:9 · 30s</span></figcaption>
-        </figure>
-      </div>
-      <div class="clip tall reveal">
-        <figure>
-          <video controls playsinline preload="none" poster="assets/video/opti-vertical-poster.webp" width="720" height="1280">
-            <source src="assets/video/opti-vertical.mp4" type="video/mp4">
-          </video>
-          <figcaption><strong>Opti — social ad</strong><span>Vertical 9:16 · 27s</span></figcaption>
         </figure>
       </div>
     </div>
