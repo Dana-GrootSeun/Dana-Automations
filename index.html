@@ -97,11 +97,14 @@
         <!-- A computer mouse whose cord traces Table Mountain: Devil's Peak, the table, Lion's Head -->
         <g transform="translate(37,70) scale(0.52)">
           <path class="cable" d="M70,132 C170,124 270,128 345,120 C375,116 393,98 405,74 L417,50 L430,66 L448,40 L636,40 L655,72 C663,86 674,88 684,79 C693,70 700,56 711,57 C723,58 726,80 737,96 C762,128 812,128 858,124"/>
-          <g class="mouse">
-            <rect class="body" x="858" y="99" width="84" height="50" rx="25"/>
-            <path class="line" d="M858,124 H888"/>
-            <path class="line" d="M892,101 C900,112 900,136 892,147"/>
-            <rect class="wheel" x="868" y="119" width="14" height="10" rx="5"/>
+          <!-- mouse drawn around 0,0 (where the cord plugs in) so it pivots on itself in every browser -->
+          <g transform="translate(858 124)">
+            <g class="mouse">
+              <rect class="body" x="0" y="-25" width="84" height="50" rx="25"/>
+              <path class="line" d="M0,0 H30"/>
+              <path class="line" d="M34,-23 C42,-12 42,12 34,23"/>
+              <rect class="wheel" x="10" y="-5" width="14" height="10" rx="5"/>
+            </g>
           </g>
         </g>
         <g class="letters">

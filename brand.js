@@ -5,7 +5,7 @@
   const COLOUR_EVERY_MS = 7000;
   const INTRO_MS = 5000;
   const FONT_SIZE = 112;
-  const LETTER_GAP = -2;
+  const LETTER_GAP = 1;          // iPhone measures letters a touch narrower; a small gap stops them touching
   const CENTER_X = 300;
   const LINES = [
     { word: 'Side', baseline: 250, className: 'write', indexStart: 0 },
@@ -59,7 +59,12 @@
     const widths = letters.map((t) => t.getComputedTextLength());
     const total = widths.reduce((a, b) => a + b, 0) + LETTER_GAP * (letters.length - 1);
     let cursor = CENTER_X - total / 2;
-    letters.forEach((t, i) => { t.setAttribute('x', cursor); cursor += widths[i] + LETTER_GAP; });
+    letters.forEach((t, i) => {
+      t.setAttribute('x', cursor);
+      // bounce pivot: bottom centre of this letter, in the logo's own units
+      t.style.transformOrigin = `${cursor + widths[i] / 2}px ${baseline}px`;
+      cursor += widths[i] + LETTER_GAP;
+    });
   }
 
   function playIntro() {

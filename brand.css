@@ -19,7 +19,9 @@
 :root[data-cord="jacaranda"] { --cord: #5f4a94; --cord-glow: #a68ce0; } /* Jacaranda */
 
 /* ---------- background: drifting colour glows + Table Mountain contour map ---------- */
-.bg-art { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+/* Sized to the large viewport (address bar hidden) so it never resizes, and the contour map
+   never re-draws, when Safari collapses its toolbar mid-scroll. */
+.bg-art { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; }
 .bg-art .glow {
   position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
   opacity: 0.22; will-change: transform;
@@ -40,6 +42,9 @@
 
 /* ---------- paper-scroll ribbons (ribbons.js): fixed canvas, paper feeds along as you scroll ---------- */
 .ribbons { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1; pointer-events: none; display: block; }
+/* Safari and phones: ribbons drawn once down the page in tiles, scrolling natively with it */
+.ribbons-static { position: absolute; top: 0; left: 0; width: 100%; z-index: -1; pointer-events: none; overflow: hidden; }
+.ribbons-static canvas { position: absolute; left: 0; width: 100%; display: block; }
 
 /* ---------- nav mark: the cord-and-mountain line in the current colour ---------- */
 .brand .brand-mark { width: 64px; height: 20px; flex: none; overflow: visible; }
@@ -53,21 +58,24 @@
 .hero-logo .orb-tilt { animation: none; }
 #smLogo { width: min(440px, 80vw); height: auto; display: block; overflow: visible; cursor: pointer; }
 #smLogo text { font-family: "Outfit", var(--sans); font-weight: 700; fill: var(--ink); }
-#smLogo .badge { fill: var(--badge); transform-box: fill-box; transform-origin: 50% 50%; }
+/* Pivot points are given in the logo's own units (view-box), which iPhone Safari and Chrome
+   agree on. fill-box pivots made the mouse swing off the logo on iPhone. */
+#smLogo .badge, #smLogo .orbit, #smLogo .mouse, #smLogo .bounce { transform-box: view-box; }
+#smLogo .badge { fill: var(--badge); transform-origin: 300px 300px; }
 #smLogo .orbit {
   fill: none; stroke: var(--cord-glow); stroke-width: 2.5; stroke-dasharray: 2 14; stroke-linecap: round;
-  opacity: 0.7; transform-box: fill-box; transform-origin: 50% 50%;
+  opacity: 0.7; transform-origin: 300px 300px;
   animation: orbit 40s linear infinite; transition: stroke 0.9s ease;
 }
 @keyframes orbit { to { transform: rotate(360deg); } }
 #smLogo .cable { fill: none; stroke: var(--cord); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.9s ease; }
-#smLogo .mouse { transform-box: fill-box; transform-origin: 0% 50%; }
+#smLogo .mouse { transform-origin: 0 0; }   /* 0,0 = where the cord plugs in */
 #smLogo .mouse .body, #smLogo .mouse .line { fill: none; stroke: var(--cord); stroke-linecap: round; transition: stroke 0.9s ease; }
 #smLogo .mouse .body { stroke-width: 6.5; }
 #smLogo .mouse .line { stroke-width: 4.8; }
 #smLogo .mouse .wheel { fill: var(--cord); transition: fill 0.9s ease; }
 #smLogo .write { stroke: var(--ink); stroke-width: 0; stroke-linejoin: round; }
-#smLogo .bounce { transform-box: fill-box; transform-origin: 50% 100%; }
+/* .bounce pivot (bottom centre of each letter) is set per letter by brand.js */
 
 /* intro: badge grows, mouse pops, cord traces the mountain, words written, Studio bounces */
 #smLogo.play .badge { animation: sm-grow .6s cubic-bezier(.3,1.4,.5,1) both; }
@@ -81,7 +89,8 @@
 }
 @keyframes sm-cable { to { stroke-dashoffset: 0; } }
 #smLogo.play .write {
-  fill-opacity: 0; stroke-width: 2.5; stroke-dasharray: 700; stroke-dashoffset: 700;
+  /* dash longer than any letter outline, so nothing peeks out before the writing starts */
+  fill-opacity: 0; stroke-width: 2.5; stroke-dasharray: 1600; stroke-dashoffset: 1600;
   animation: sm-draw .85s cubic-bezier(.6,0,.3,1) forwards, sm-fill .35s ease-out forwards;
   animation-delay: calc(2.2s + var(--i) * 90ms), calc(2.2s + var(--i) * 90ms + 600ms);
 }

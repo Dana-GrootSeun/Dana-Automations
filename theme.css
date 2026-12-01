@@ -111,6 +111,19 @@ dialog.enquiry .dialog-status.err { color: #b4472d; }
   .scard:hover .ico { animation: sm-wiggle .6s ease-in-out; }
 }
 
+/* Phones: a lighter pop (slide + fade, no scaling) and softer shadows. Scaling cards with
+   big blurred shadows makes the phone redraw them every frame while you scroll. */
+@keyframes pop-in-lite {
+  0%   { opacity: 0; transform: translateY(22px); }
+  65%  { opacity: 1; transform: translateY(-3px); }
+  100% { opacity: 1; transform: none; }
+}
+@media (hover: none), (max-width: 760px) {
+  .shot, .scard, .step, .plan, .qa, .portrait { box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.5); }
+  .js .reveal { transform: translateY(22px); }
+  .js .reveal.in, .js :is(.steps4, .plans).reveal.in > * { animation-name: pop-in-lite; animation-duration: .55s; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js .reveal, .js .reveal.in, .js :is(.steps4, .plans).reveal.in > * { animation: none; transform: none; }
   .scard:hover .ico { animation: none; }
