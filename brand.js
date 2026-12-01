@@ -26,6 +26,16 @@
     nudgeMouse();
   }
 
+  // Pause looping animations while their section is off screen (saves battery and keeps
+  // scrolling smooth on phones). styles.css/theme.css/brand.css pause anything inside .offscreen.
+  if ('IntersectionObserver' in window) {
+    const loopers = document.querySelectorAll('.hero-logo, .projects, .marquee-wrap, .contact');
+    const watcher = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle('offscreen', !e.isIntersecting));
+    }, { rootMargin: '100px 0px' });
+    loopers.forEach((el) => watcher.observe(el));
+  }
+
   if (!svg) {
     setInterval(nextColour, COLOUR_EVERY_MS);
     return;

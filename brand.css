@@ -39,7 +39,7 @@
 @keyframes contour-drift { to { transform: translate(-3%, 2%) rotate(1.5deg); } }
 
 /* ---------- paper-scroll ribbons (ribbons.js): fixed canvas, paper feeds along as you scroll ---------- */
-.ribbons { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+.ribbons { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1; pointer-events: none; display: block; }
 
 /* ---------- nav mark: the cord-and-mountain line in the current colour ---------- */
 .brand .brand-mark { width: 64px; height: 20px; flex: none; overflow: visible; }
@@ -112,6 +112,16 @@
   .hero-logo { padding-top: 40px; }
   .bg-art .glow { opacity: 0.18; }
 }
+
+/* Phones and tablets: the big background layers and the logo ring stay still.
+   Moving screen-sized layers non-stop is what made scrolling stutter on phones. */
+@media (hover: none), (max-width: 760px) {
+  .bg-art .glow, .bg-art .contours, #smLogo .orbit { animation: none; will-change: auto; }
+  .bg-art .contours { inset: 0; }
+}
+
+/* Any looping animation that has scrolled off screen is paused (brand.js adds .offscreen). */
+.offscreen, .offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .bg-art .glow, .bg-art .contours, #smLogo .orbit, .hero-logo .tagline { animation: none; }

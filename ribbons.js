@@ -4,11 +4,13 @@
 // Logos: Simple Icons (CC0), loaded from assets/logos/.
 (() => {
   const LOGOS = ['claude', 'python', 'github', 'openai', 'canva', 'git', 'google', 'discord'];
-  const SAMPLES = 120;            // points along each strip
   const FEED = 0.9;               // px of paper fed per px scrolled
-  const MAX_DPR = 1.5;            // cap canvas resolution for speed on phones
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Phones get a lighter drawing: fewer points, normal resolution, no edge lines.
+  const lite = window.matchMedia('(hover: none), (max-width: 760px)').matches;
+  const SAMPLES = lite ? 56 : 120;          // points along each strip
+  const MAX_DPR = lite ? 1 : 1.5;           // canvas resolution cap
 
   const canvas = document.querySelector('canvas.ribbons');
   if (!canvas || !canvas.getContext) return;
@@ -23,7 +25,7 @@
     try {
       const text = await fetch(`assets/logos/${name}.svg`).then((r) => r.text());
       const d = new DOMParser().parseFromString(text, 'image/svg+xml').querySelector('path')?.getAttribute('d');
-      if (d) { logoPaths[i] = new Path2D(d); requestDraw(); }
+      if (d) { logoPaths[i] = new Path2D(d); redrawAll(); }
     } catch { /* missing logo: that slot stays blank */ }
   });
 
@@ -98,7 +100,8 @@
       ctx.fill();
     }
 
-    // thin coloured edges, like the cord in the logo
+    // thin coloured edges, like the cord in the logo (skipped on phones)
+    if (lite) { drawLogos(s, pts, fed, twistAt); return; }
     ctx.strokeStyle = colour;
     ctx.globalAlpha = 0.45;
     ctx.lineWidth = 1.2;
@@ -116,8 +119,11 @@
       ctx.stroke();
     });
     ctx.globalAlpha = 1;
+    drawLogos(s, pts, fed, twistAt);
+  }
 
-    // logos printed on the paper: they ride along with it as it is fed
+  // logos printed on the paper: they ride along with it as it is fed
+  function drawLogos(s, pts, fed, twistAt) {
     const gap = s.band * 1.5;
     const total = pts[pts.length - 1].s;
     const size = s.band * 0.4;
@@ -143,31 +149,52 @@
     }
   }
 
+  // the edge colour follows the logo's cord colour; read it only when that changes
+  let colour = '#4fc1b8';
+  function readColour() {
+    colour = getComputedStyle(root).getPropertyValue('--cord-glow').trim() || colour;
+  }
+
+  let lastScroll = -1;
   function draw() {
     const scroll = reducedMotion.matches ? 0 : window.scrollY;
-    const colour = getComputedStyle(root).getPropertyValue('--cord-glow').trim() || '#4fc1b8';
+    if (scroll === lastScroll && !needsFullDraw) return;
+    lastScroll = scroll;
+    needsFullDraw = false;
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     ctx.clearRect(0, 0, width, height);
     strips().forEach((s) => drawStrip(s, scroll, colour));
   }
 
+  let needsFullDraw = true;
   function requestDraw() {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(draw);
   }
+  function redrawAll() {
+    needsFullDraw = true;
+    requestDraw();
+  }
 
   function resize() {
-    width = root.clientWidth;
-    height = window.innerHeight;
+    const newWidth = root.clientWidth;
+    // Phone address bars grow and shrink while scrolling, which fires resize. Rebuilding the
+    // canvas mid-scroll causes stutter, so only rebuild for a new width or a taller screen.
+    if (newWidth === width && window.innerHeight <= height) return;
+    height = newWidth === width ? Math.max(height, window.innerHeight) : window.innerHeight;
+    width = newWidth;
     const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-    requestDraw();
+    canvas.style.height = `${height}px`;   // keep the drawing unstretched when the bar hides
+    redrawAll();
   }
 
   window.addEventListener('scroll', requestDraw, { passive: true });
   window.addEventListener('resize', resize);
-  // the cord colour changes every few seconds: redraw so the edges follow it
-  new MutationObserver(requestDraw).observe(root, { attributes: true, attributeFilter: ['data-cord'] });
+  // the cord colour changes every few seconds: re-read it and redraw so the edges follow
+  new MutationObserver(() => { readColour(); redrawAll(); })
+    .observe(root, { attributes: true, attributeFilter: ['data-cord'] });
+  readColour();
   resize();
 })();
