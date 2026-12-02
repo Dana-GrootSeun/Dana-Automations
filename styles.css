@@ -208,6 +208,7 @@ section { padding: 110px 0; scroll-margin-top: 72px; }
 .scard p { color: var(--gray); font-size: 14px; }
 .scard .price { font-family: var(--mono); font-size: 13px; color: var(--gray-dim); margin-top: 20px; }
 .center-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 56px; }
+.btn.big { font-size: 18px; padding: 18px 34px; }
 
 /* clipify: streamer subscription */
 .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; }
@@ -351,7 +352,6 @@ footer { border-top: 1px solid var(--border); padding: 64px 0 40px; }
   section { padding: 80px 0; }
   .hero { padding-top: 72px; }
   .foot .cols { gap: 48px; }
-  footer { padding-bottom: 110px; } /* room for the WhatsApp button */
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

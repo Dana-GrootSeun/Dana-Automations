@@ -241,3 +241,16 @@ h2 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-tra
 
 .creds { border-top: 1px solid var(--border); padding-top: 20px; color: var(--gray); font-size: 13.5px; display: grid; gap: 6px; }
 .creds b { color: var(--white); font-weight: 600; }
+
+/* floating WhatsApp button */
+.wa-float {
+  position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 60;
+  display: flex; align-items: center; gap: 8px;
+  background: #25d366; color: #052e16; text-decoration: none;
+  font-weight: 600; font-size: 15px; padding: 12px 18px 12px 14px; border-radius: 99px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.wa-float svg { width: 22px; height: 22px; }
+.wa-float:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .wa-float:hover { transform: translateY(-2px); } }
+main { padding-bottom: 72px; } /* room for the WhatsApp button */

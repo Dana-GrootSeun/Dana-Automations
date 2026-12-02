@@ -152,23 +152,6 @@ if (stage) {
   sync();
 }
 
-// "Send on WhatsApp": opens WhatsApp with the form details already written, so no email is needed.
-const waBtn = document.getElementById('sendWhatsApp');
-waBtn?.addEventListener('click', () => {
-  const f = document.getElementById('leadForm').elements;
-  if (!f.name.reportValidity() || !f.details.reportValidity()) return;
-  const lines = [
-    "Hi Dana, I'd like to get started with Clipify.",
-    '',
-    `Name: ${f.name.value.trim()}`,
-    `Plan / need: ${f.service.value.trim() || 'Clipify'}`,
-    `Channel and schedule: ${f.details.value.trim()}`,
-  ];
-  if (f.email.value.trim()) lines.push(`Email: ${f.email.value.trim()}`);
-  if (f.phone.value.trim()) lines.push(`My number: ${f.phone.value.trim()}`);
-  window.open(`https://wa.me/27765606016?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
-});
-
 // "Send request" only posts name/email/service/details, so fold the number into the details.
 // Capture phase: runs before main.js's submit handler reads the fields.
 const leadForm = document.getElementById('leadForm');
