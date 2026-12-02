@@ -7,6 +7,12 @@
   font-weight: 100 900;
   font-display: swap;
 }
+@font-face {
+  font-family: "Outfit Logo";
+  src: url("assets/fonts/outfit-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
 
 /* Cord colours: --cord sits on the cream badge, --cord-glow on the dark page.
    brand.js rotates data-cord on <html> every few seconds. */
@@ -57,7 +63,9 @@
 .hero-logo { position: relative; display: grid; place-items: center; padding: 56px 0 24px; }
 .hero-logo .orb-tilt { animation: none; }
 #smLogo { width: min(440px, 80vw); height: auto; display: block; overflow: visible; cursor: pointer; }
-#smLogo text { font-family: "Outfit", var(--sans); font-weight: 700; fill: var(--ink); }
+/* The logo letters use a fixed-bold copy of Outfit (no weight axis). The main Outfit file defaults
+   to Thin, and Safari/WebKit could draw or measure the logo at the wrong weight, so letters overlapped. */
+#smLogo text { font-family: "Outfit Logo", "Outfit", var(--sans); font-weight: 700; fill: var(--ink); }
 /* Pivot points are given in the logo's own units (view-box), which iPhone Safari and Chrome
    agree on. fill-box pivots made the mouse swing off the logo on iPhone. */
 #smLogo .badge, #smLogo .orbit, #smLogo .mouse, #smLogo .bounce { transform-box: view-box; }

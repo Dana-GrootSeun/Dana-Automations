@@ -5,7 +5,12 @@
   const COLOUR_EVERY_MS = 7000;
   const INTRO_MS = 5000;
   const FONT_SIZE = 112;
-  const LETTER_GAP = 1;          // iPhone measures letters a touch narrower; a small gap stops them touching
+  const LETTER_GAP = 1;
+  // Width of each letter in Outfit Bold at 112px, measured once from assets/fonts/outfit.woff2.
+  // Fixed numbers instead of measuring in the browser: iPhone Safari measured the letters while it
+  // was still using its stand-in font, so the gaps came out too small and letters overlapped.
+  // Changing the words or FONT_SIZE? Re-measure with getComputedTextLength() in desktop Chrome.
+  const ADVANCE = { S: 65.3, i: 29.2, d: 66.6, e: 61.4, M: 96.1, s: 51.3, o: 64.5, n: 64.1, t: 44.7, u: 60.4 };
   const CENTER_X = 300;
   const LINES = [
     { word: 'Side', baseline: 250, className: 'write', indexStart: 0 },
@@ -56,7 +61,7 @@
       group.appendChild(t);
       return t;
     });
-    const widths = letters.map((t) => t.getComputedTextLength());
+    const widths = letters.map((t) => ADVANCE[t.textContent] ?? t.getComputedTextLength());
     const total = widths.reduce((a, b) => a + b, 0) + LETTER_GAP * (letters.length - 1);
     let cursor = CENTER_X - total / 2;
     letters.forEach((t, i) => {
@@ -105,7 +110,7 @@
     io.observe(svg);
   }
 
-  document.fonts.load(`700 ${FONT_SIZE}px "Outfit"`)
+  document.fonts.load(`700 ${FONT_SIZE}px "Outfit Logo"`)
     .then(setUp)
     .catch(() => { /* keep the fallback words; the logo still reads correctly */ });
   setInterval(nextColour, COLOUR_EVERY_MS);
