@@ -125,8 +125,22 @@
 /* Phones and tablets: the big background layers and the logo ring stay still.
    Moving screen-sized layers non-stop is what made scrolling stutter on phones. */
 @media (hover: none), (max-width: 760px) {
-  .bg-art .glow, .bg-art .contours, #smLogo .orbit { animation: none; will-change: auto; }
-  .bg-art .contours { inset: 0; }
+  #smLogo .orbit { animation: none; will-change: auto; }
+}
+
+/* Phones and tablets: no background layers or canvases at all. The ribbons are two small
+   repeating pictures painted on the page itself, so they scroll exactly like text.
+   (Made from ribbons.js's drawing; each picture repeats seamlessly every 1200px.) */
+@media (hover: none), (max-width: 760px) {
+  .bg-art, canvas.ribbons { display: none; }
+  body {
+    background:
+      url("assets/ribbon-left.webp") left top / 100px 1200px repeat-y,
+      url("assets/ribbon-right.webp") right top / 100px 1200px repeat-y,
+      radial-gradient(520px 520px at 0 0, rgba(29, 125, 120, 0.2), transparent) no-repeat,
+      radial-gradient(560px 560px at 100% 900px, rgba(180, 71, 45, 0.14), transparent) no-repeat,
+      var(--bg);
+  }
 }
 
 /* Any looping animation that has scrolled off screen is paused (brand.js adds .offscreen). */

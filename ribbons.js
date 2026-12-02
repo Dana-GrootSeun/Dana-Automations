@@ -3,9 +3,10 @@
 // Two ways to draw them:
 //  - "live"   (Chrome/Edge/Firefox on computers): one fixed canvas; scrolling feeds the paper
 //             along itself, so the logos travel and the strips twist as you scroll.
-//  - "static" (Safari, all phones, reduced motion): the strips are drawn ONCE down the whole
+//  - "static" (Safari on computers, reduced motion): the strips are drawn ONCE down the whole
 //             page and scroll with it natively. Safari scrolls on a separate thread, so anything
 //             redrawn per scroll always trails your finger; drawing once makes it as smooth as text.
+//  - phones: nothing here; brand.css uses assets/ribbon-left/right.webp as page backgrounds.
 (() => {
   const LOGOS = ['claude', 'python', 'github', 'openai', 'canva', 'git', 'google', 'discord'];
   const FEED = 0.9;                // live: px of paper fed per px scrolled
@@ -14,10 +15,12 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const touch = window.matchMedia('(hover: none), (max-width: 760px)').matches;
   const isSafari = /^((?!chrome|chromium|crios|fxios|android|edg).)*safari/i.test(navigator.userAgent);
-  const mode = touch || isSafari || reducedMotion.matches ? 'static' : 'live';
+  const mode = isSafari || reducedMotion.matches ? 'static' : 'live';
 
   const canvas = document.querySelector('canvas.ribbons');
   if (!canvas || !canvas.getContext) return;
+  // phones: brand.css paints the ribbons as repeating background pictures instead
+  if (touch) { canvas.remove(); return; }
 
   const logoPaths = [];            // Path2D per logo, drawn in a 24x24 box
   let logosLoaded = 0;
