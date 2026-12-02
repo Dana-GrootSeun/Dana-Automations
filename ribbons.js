@@ -2,7 +2,8 @@
 //
 // Two ways to draw them:
 //  - "live"   (Chrome/Edge/Firefox on computers): one fixed canvas; scrolling feeds the paper
-//             along itself, so the logos travel and the strips twist as you scroll.
+//             along itself, so the logos travel and the strips twist as you scroll. The strips
+//             also sway on their own and bend away from the mouse.
 //  - "static" (Safari on computers, reduced motion): the strips are drawn ONCE down the whole
 //             page and scroll with it natively. Safari scrolls on a separate thread, so anything
 //             redrawn per scroll always trails your finger; drawing once makes it as smooth as text.
@@ -139,29 +140,76 @@
   }
 
   /* ---------------- live mode: fixed canvas, paper feeds along on scroll ---------------- */
+  // The strips also sway on their own and bend away from the mouse. Every point of a strip
+  // hangs on a soft spring, so a bend eases in and wobbles back once the pointer moves on.
+  const IDLE_AMP = 0.012;          // idle sway, as a share of the screen width
+  const IDLE_SPEED = 0.45;         // idle sway speed (radians per second)
+  const PUSH_RADIUS = 230;         // px around the pointer that the paper bends away from
+  const PUSH_STRENGTH = 55;        // px the paper moves at the pointer itself
+  const SMOOTH = 6;                // points either side averaged, so a bend is a soft curve, not a kink
+  const SPRING_PULL = 0.08;        // how fast a point chases where it should be
+  const SPRING_DAMP = 0.82;        // 1 = never settles, lower = less wobble
+
   function startLive() {
     const ctx = canvas.getContext('2d');
     let height = 0;
-    let frame;
-    let lastScroll = -1;
-    let force = true;
+    const pointer = { x: 0, y: 0, on: false };
+    const springs = [];            // per strip: offset and speed of every point
 
-    const draw = () => {
+    const springsFor = (i, count) => {
+      if (!springs[i] || springs[i].off.length !== count) {
+        springs[i] = { off: new Float32Array(count), vel: new Float32Array(count), aim: new Float32Array(count), tmp: new Float32Array(count) };
+      }
+      return springs[i];
+    };
+
+    // average each point with its neighbours (twice), so the paper bends like a rope
+    const soften = (aim, tmp) => {
+      for (let pass = 0; pass < 2; pass++) {
+        for (let k = 0; k < aim.length; k++) {
+          let sum = 0;
+          let n = 0;
+          for (let j = Math.max(0, k - SMOOTH); j <= Math.min(aim.length - 1, k + SMOOTH); j++) { sum += aim[j]; n++; }
+          tmp[k] = sum / n;
+        }
+        aim.set(tmp);
+      }
+    };
+
+    const bend = (s, i, pts, time) => {
+      const { off, vel, aim, tmp } = springsFor(i, pts.length);
+      pts.forEach((p, k) => {
+        aim[k] = 0;
+        if (!pointer.on) return;
+        const dx = p.x - pointer.x;
+        const dist = Math.hypot(dx, p.y - pointer.y);
+        if (dist < PUSH_RADIUS) {
+          const near = 1 - dist / PUSH_RADIUS;
+          aim[k] = Math.sign(dx || 1) * PUSH_STRENGTH * near * near;
+        }
+      });
+      if (pointer.on) soften(aim, tmp);
+      pts.forEach((p, k) => {
+        const sway = IDLE_AMP * width * Math.sin(time * IDLE_SPEED * s.speed + (p.y / height) * 3 + s.phase);
+        vel[k] = vel[k] * SPRING_DAMP + (sway + aim[k] - off[k]) * SPRING_PULL;
+        off[k] += vel[k];
+        p.x += off[k];
+      });
+    };
+
+    const draw = (now) => {
+      requestAnimationFrame(draw);   // browsers pause this while the tab is hidden
       const scroll = window.scrollY;
-      if (scroll === lastScroll && !force) return;
-      lastScroll = scroll;
-      force = false;
       ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
       ctx.clearRect(0, 0, width, height);
-      strips().forEach((s) => {
+      strips().forEach((s, i) => {
         const shift = scroll * 0.0011 * s.speed;   // the line slowly re-shapes as you scroll
         const pts = line(s, -0.12 * height, 1.12 * height, height / 120,
           (y) => ((y + 0.12 * height) / (1.24 * height)) * Math.PI * 2 * s.waves + s.phase + shift);
+        bend(s, i, pts, now / 1000);
         paintStrip(ctx, s, pts, scroll * FEED * s.speed, true);
       });
     };
-    const request = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
-    const redraw = () => { force = true; request(); };
     const resize = () => {
       width = root.clientWidth;
       height = window.innerHeight;
@@ -169,15 +217,20 @@
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.height = `${height}px`;
-      redraw();
     };
 
-    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.on = true;
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => { pointer.on = false; });
+    window.addEventListener('blur', () => { pointer.on = false; });
     window.addEventListener('resize', resize);
-    new MutationObserver(() => { readColour(); redraw(); })
-      .observe(root, { attributes: true, attributeFilter: ['data-cord'] });
-    onLogosLoaded = redraw;
+    new MutationObserver(readColour).observe(root, { attributes: true, attributeFilter: ['data-cord'] });
     resize();
+    requestAnimationFrame(draw);
   }
 
   /* ---------------- static mode: drawn once down the page, scrolls natively ---------------- */
