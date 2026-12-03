@@ -19,9 +19,9 @@
 <meta property="og:image" content="https://sidemissionstudio.co.za/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="clipify.css">
-<script src="/main.js" defer></script>
-<script src="clipify.js" defer></script>
+<link rel="stylesheet" href="clipify.css?v=2">
+<script src="/main.js?v=2" defer></script>
+<script src="clipify.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -394,17 +394,20 @@
 <dialog class="enquiry" id="enquiry" aria-labelledby="dialogTitle">
   <div class="dialog-head"><h2 id="dialogTitle">Get started with Clipify</h2><button class="dialog-close" type="button" aria-label="Close">×</button></div>
   <p class="intro">Tell me your channel and how often you stream.</p>
-  <form id="leadForm">
+  <form id="leadForm" novalidate>
     <label for="f-name">Your name</label>
-    <input id="f-name" name="name" autocomplete="name" maxlength="120" required>
+    <input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="err-name">
+    <p class="field-error" id="err-name" hidden></p>
     <label for="f-email">Your email</label>
-    <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@channel.com" spellcheck="false" autocapitalize="off" required>
+    <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@channel.com" spellcheck="false" autocapitalize="off" required aria-describedby="err-email">
+    <p class="field-error" id="err-email" hidden></p>
     <label for="f-phone">Your WhatsApp number <span class="opt">(optional)</span></label>
     <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="e.g. 082 123 4567">
     <label for="f-service">What do you need?</label>
     <input id="f-service" name="service" maxlength="160" placeholder="e.g. Clipify">
     <label for="f-details">Channel link and streaming schedule</label>
-    <textarea id="f-details" name="details" minlength="5" maxlength="4000" required placeholder="e.g. youtube.com/@mychannel, 2 streams a week, 4–6 hours each"></textarea>
+    <textarea id="f-details" name="details" minlength="5" maxlength="4000" required placeholder="e.g. youtube.com/@mychannel, 2 streams a week, 4–6 hours each" aria-describedby="err-details"></textarea>
+    <p class="field-error" id="err-details" hidden></p>
     <input class="hp-field" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="consent">By sending, you agree to the <a href="/privacy.html">Privacy Notice</a>.</p>
     <div class="dialog-actions">

@@ -71,6 +71,8 @@ dialog.enquiry .btn { color: var(--ink); border-color: rgba(29,28,25,.22); backg
 dialog.enquiry .btn.solid { background: var(--ink); border-color: var(--ink); color: var(--cream); }
 dialog.enquiry .dialog-status.ok { color: #1d7d78; }
 dialog.enquiry .dialog-status.err { color: #b4472d; }
+dialog.enquiry .field-error { color: #a23f28; }
+dialog.enquiry [aria-invalid="true"] { border-color: #a23f28; }
 
 /* videos: square + widescreen side by side at the same height (16:9 is 1.78x as wide) */
 .reel { grid-template-columns: 1fr 1.78fr; align-items: start; }

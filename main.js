@@ -96,13 +96,48 @@ const fields = () => ({
   name: form.elements.name.value.trim(),
   email: form.elements.email.value.trim(),
   service: serviceInput.value.trim() || 'Automation project',
-  details: form.elements.details.value.trim(),
+  // Clipify's form has an optional WhatsApp field; the endpoint only takes details, so fold it in there
+  details: [form.elements.details.value.trim(), form.elements.phone?.value.trim() && `WhatsApp: ${form.elements.phone.value.trim()}`]
+    .filter(Boolean).join('\n'),
   company: form.elements.company.value.trim(), // honeypot
 });
 
-// Native validation (required / type=email / minlength) runs before this fires, so Enter submits too.
+// Our own validation (the form has novalidate): each message says how to fix the field.
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CHECKS = {
+  name: (v) => (v ? '' : 'Enter your name so I know who to reply to.'),
+  email: (v) => {
+    if (!v) return 'Enter your email address, like you@business.com.';
+    if (!EMAIL_SHAPE.test(v)) return 'Check your email: it needs an @ and a domain, like you@business.com.';
+    return '';
+  },
+  details: (v) => (v.length >= 5
+    ? '' : 'Add a few words about what you need (at least 5 characters).'),
+};
+let triedSubmit = false;
+function checkField(name) {
+  const input = form.elements[name];
+  const errorEl = document.getElementById(`err-${name}`);
+  const message = CHECKS[name](input.value.trim());
+  input.setAttribute('aria-invalid', String(Boolean(message)));
+  if (errorEl) { errorEl.textContent = message; errorEl.hidden = !message; }
+  return !message;
+}
+Object.keys(CHECKS).forEach((name) => {
+  const recheck = () => { if (triedSubmit) checkField(name); };
+  form.elements[name].addEventListener('input', recheck);
+  form.elements[name].addEventListener('blur', recheck);
+});
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  triedSubmit = true;
+  const firstBad = Object.keys(CHECKS).filter((name) => !checkField(name))[0];
+  if (firstBad) {
+    setStatus('');
+    form.elements[firstBad].focus();
+    return;
+  }
   const btn = form.querySelector('button[type="submit"]');
   btn.disabled = true;
   setStatus('Sending…');
@@ -112,13 +147,14 @@ form.addEventListener('submit', async (event) => {
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
-      setStatus("Got it — I'll reply within 24 hours. Thanks!", 'ok');
+      setStatus("Got it. I'll reply within 24 hours. Thanks!", 'ok');
       form.reset();
+      triedSubmit = false;
     } else {
-      setStatus(data.error || 'Something went wrong — try “Email me instead”.', 'err');
+      setStatus(data.error || 'That didn’t send. Tap “Email me instead” to send it from your own email.', 'err');
     }
   } catch {
-    setStatus('Network issue — please use “Email me instead”.', 'err');
+    setStatus('No connection right now. Tap “Email me instead” to send it from your own email.', 'err');
   } finally {
     btn.disabled = false;
   }

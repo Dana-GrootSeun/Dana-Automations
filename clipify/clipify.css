@@ -483,6 +483,9 @@ dialog.enquiry::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur
 }
 #leadForm input:focus, #leadForm textarea:focus { outline: none; border-color: #fff; }
 #leadForm textarea { min-height: 110px; resize: vertical; }
+#leadForm [aria-invalid="true"] { border: 2px solid #ff8a80; }
+.field-error { font-size: 14px; color: #ff8a80; margin: 6px 0 0; }
+.field-error::before { content: "! "; font-weight: 700; }
 .hp-field { position: absolute; left: -9999px; }
 .consent { font-size: 13px; color: var(--faint); margin-top: 14px; }
 .dialog-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }

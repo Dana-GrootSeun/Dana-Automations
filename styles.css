@@ -253,7 +253,7 @@ section { padding: 110px 0; scroll-margin-top: 72px; }
 }
 .qa .chev { color: var(--gray); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); flex-shrink: 0; }
 .qa button[aria-expanded="true"] .chev { transform: rotate(180deg); }
-.qa .ans p { color: var(--gray); font-size: 14px; padding: 0 24px 22px; }
+.qa .ans p { color: var(--gray); font-size: 15px; line-height: 1.6; max-width: 53ch; padding: 0 24px 22px; }
 
 /* contact */
 .contact { position: relative; text-align: center; padding: 150px 0; overflow: hidden; }
@@ -293,6 +293,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .dialog-status { min-height: 22px; margin-top: 12px; font-size: 13px; color: var(--gray); }
 .dialog-status.ok { color: var(--green); }
 .dialog-status.err { color: #ff9b9b; }
+.enquiry [aria-invalid="true"] { border: 2px solid #ff9b9b; }
+.enquiry .field-error { font-size: 13px; color: #ff9b9b; margin: 6px 0 0; }
+.enquiry .field-error::before { content: "! "; font-weight: 700; }
 .email-chooser { margin-top: 14px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: #0a0a0a; }
 .chooser-label { color: var(--gray); font-size: 13px; margin-bottom: 10px; }
 .chooser-btns { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -152,14 +152,7 @@ if (stage) {
   sync();
 }
 
-// "Send request" only posts name/email/service/details, so fold the number into the details.
-// Capture phase: runs before main.js's submit handler reads the fields.
-const leadForm = document.getElementById('leadForm');
-leadForm?.addEventListener('submit', () => {
-  const phone = leadForm.elements.phone.value.trim();
-  const details = leadForm.elements.details;
-  if (phone && !details.value.includes(phone)) details.value += `\nWhatsApp: ${phone}`;
-}, true);
+// The optional WhatsApp number is added to the sent details by main.js (fields()), not here.
 
 // Reviews: show the section only once there are three approved quotes (edit the list in index.html).
 const tmList = document.getElementById('tmList');
