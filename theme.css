@@ -131,3 +131,4 @@ dialog.enquiry [aria-invalid="true"] { border-color: #a23f28; }
   .js .reveal, .js .reveal.in, .js :is(.steps4, .plans).reveal.in > * { animation: none; transform: none; }
   .scard:hover .ico { animation: none; }
 }
+.reel:has(> .clip:only-child) { grid-template-columns: minmax(0, 560px); justify-content: center; }
