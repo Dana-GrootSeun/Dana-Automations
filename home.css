@@ -217,4 +217,19 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
 .cord-mouse .body { fill: #fff; stroke: var(--cord); stroke-width: 6.5; }
 .cord-mouse .line { fill: none; stroke: var(--cord); stroke-width: 4.8; stroke-linecap: round; }
 .cord-mouse .wheel { fill: var(--cord); }
-@media (max-width: 760px) { .cord-lines path { stroke-width: 2.2; } }
+.cord-lines path.word { stroke-opacity: .6; }   /* the handwritten words stand out a bit more than the plain cord */
+@media (max-width: 760px) { .cord-lines path { stroke-width: 2.2; } .cord-lines path.word { stroke-width: 2.6; stroke-opacity: .7; } }
+
+/* Squishy press on the two main buttons: squash on press, jelly bounce on release. Undo: delete this block. */
+#services .btn[data-enquiry="Project enquiry"], #clipify .btn.solid {
+  transition: background .25s, border-color .25s, transform .55s cubic-bezier(.34, 1.56, .64, 1);
+  transition: background .25s, border-color .25s, transform .55s linear(0, 1.25 20%, .9 38%, 1.05 56%, .98 74%, 1);
+}
+#services .btn[data-enquiry="Project enquiry"]:active, #clipify .btn.solid:active {
+  transform: scale(1.1, .88);
+  transition-duration: .25s, .25s, .08s;
+  transition-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  #services .btn[data-enquiry="Project enquiry"]:active, #clipify .btn.solid:active { transform: none; }
+}

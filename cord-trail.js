@@ -7,8 +7,17 @@
   const MOUSE_AT = 0.6;        // the mouse rides 60% of the way down the screen
   const SWEEP_SCROLL = 140;    // extra scroll given to each sweep, so the mouse glides across
   const LOOP_SCROLL = 50;      // and to each loop
+  const TEASER_SCROLL = 280;   // and to each word or doodle, so you can watch it being written
+  // What the cord writes in the gap just above each section (cord-words.js has the letters:
+  // a c e h l m o, plus the doodles "stickman", "hips" and "detective"). Sections not listed get a plain sweep.
+  const TEASERS = {
+    work: 'hello', videos: 'hips', about: 'lol', process: 'stickman',
+    problems: 'detective', services: 'ooh', faq: 'hmm', contact: 'call me',
+  };
   const EASE_MS = 110;         // how softly the mouse catches up with the scroll
-  const STEP = 6;              // px between the points the cord is built from
+  const WORD_TURN = 110;       // px above and below a word's gap the cord uses to turn in and out
+  const LOOP_DRIFT = 0.2;     // how far a loop slides down per turn, x its size: small keeps it round, never pointy
+  const STEP = 6;             // px between the points the cord is built from
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const pageTop = (el) => el.getBoundingClientRect().top + scrollY;
@@ -39,7 +48,7 @@
     const gutter = Math.max(12, wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft));
     const sections = [...document.querySelectorAll('main > section')];
     // crossings happen in the padding between sections, where there is no text
-    const crossings = sections.map((s) => ({ y: pageTop(s), band: parseFloat(getComputedStyle(s).paddingTop) * 0.8 }));
+    const crossings = sections.map((s) => ({ id: s.id, y: pageTop(s), band: parseFloat(getComputedStyle(s).paddingTop) * 0.8 }));
     const last = sections[sections.length - 1];
     return { width, gutter, crossings, end: pageTop(last) + last.offsetHeight * 0.6 };
   }
@@ -47,11 +56,12 @@
   // Everything scales with the empty space beside the content (wide on desktop, 20px on phones).
   function sizes(width, gutter) {
     const center = gutter / 2;
-    const amp = clamp(gutter * 0.2, 5, 40);
+    const amp = clamp(gutter * 0.18, 5, 36);
     const loop = Math.min(26, (center - amp - 6) / 2);
     return {
       width, center, amp,
-      half: Math.max(34, amp * 1.45),         // distance from one bend to the next
+      letter: clamp(width / 50, 21, 30),      // height of a small handwritten letter (21 keeps it readable on phones)
+      half: Math.max(70, amp * 3),            // distance from one bend to the next (long, soft bends)
       loop: loop >= 9 ? loop : 0,              // phones have no room for a loop
       scale: clamp((gutter - center - amp) / 25, 0.34, 0.6),
     };
@@ -69,22 +79,63 @@
 
   // One loop bulging away from the text. Starts and ends heading straight down, crosses itself once.
   function curl(x, y, out, r) {
-    const k = r * 0.45;
+    const k = r * LOOP_DRIFT;
     return Array.from({ length: 49 }, (_, i) => {
       const t = (Math.PI * 2 * i) / 48;
       return [x + out * r * (1 - Math.cos(t)), y + k * t + r * Math.sin(t)];
     });
   }
 
-  // A smooth S across the page; starts and ends heading straight down.
-  function sweep(x0, y0, x1, y1) {
-    const c = (y1 - y0) * 0.75;
-    const n = Math.ceil((Math.abs(x1 - x0) + (y1 - y0)) / STEP);
+  // A cubic curve from a to d, bending towards b and c.
+  function cubic(a, b, c, d) {
+    const n = Math.max(2, Math.ceil((Math.hypot(d[0] - a[0], d[1] - a[1]) * 1.3) / STEP));
     return Array.from({ length: n + 1 }, (_, i) => {
       const t = i / n, u = 1 - t;
       const w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
-      return [(w[0] + w[1]) * x0 + (w[2] + w[3]) * x1, w[0] * y0 + w[1] * (y0 + c) + w[2] * (y1 - c) + w[3] * y1];
+      return [0, 1].map((k) => w[0] * a[k] + w[1] * b[k] + w[2] * c[k] + w[3] * d[k]);
     });
+  }
+
+  // A smooth S across the page; starts and ends heading straight down.
+  function sweep(x0, y0, x1, y1) {
+    const c = (y1 - y0) * 0.75;
+    return cubic([x0, y0], [x0, y0 + c], [x1, y1 - c], [x1, y1]);
+  }
+
+  // Smooth curve through a few key points (Catmull-Rom). A repeated point makes a sharp corner.
+  function through(keys) {
+    const pts = [keys[0]];
+    for (let i = 0; i < keys.length - 1; i++) {
+      const a = keys[i - 1] || keys[i], b = keys[i], c = keys[i + 1], d = keys[i + 2] || c;
+      const n = Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]) / 3);
+      for (let j = 1; j <= n; j++) {
+        const t = j / n, t2 = t * t, t3 = t2 * t;
+        pts.push([0, 1].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t3)));
+      }
+    }
+    return pts;
+  }
+
+  // A sweep that writes a word (or draws the stick man) in the middle of the gap on its way across.
+  // Going right to left it traces the same shape backwards, so the word still reads normally.
+  // gap: height of the empty space between the sections, which the word itself must fit in.
+  function teaserSweep(x0, y0, x1, y1, name, s, gap) {
+    const dir = x1 > x0 ? 1 : -1;
+    const { width, points } = window.cordWords.shape(name);
+    const doodle = window.cordWords.isDoodle(name) ? 1.5 : 1;   // stick men stand a bit taller than the words
+    const tall = Math.max(...points.map(([, v]) => v));
+    // At most 60% of the gap tall, and centred in it, so the cord has room above and below to turn smoothly.
+    const size = Math.min(s.letter * doodle, (s.width * 0.6) / width, (gap * 0.6) / tall);
+    const left = s.width / 2 - (width * size) / 2;
+    const base = (y0 + y1 + tall * size) / 2;
+    let ink = through(points.map(([u, v]) => [left + u * size, base - v * size]));
+    if (dir < 0) ink = ink.reverse();
+    const start = ink[0], end = ink[ink.length - 1];
+    // Long handles on both curves, so the turns in and out of the word are wide arcs, never a point.
+    const reachIn = Math.abs(start[0] - x0) * 0.5, reachOut = Math.abs(x1 - end[0]) * 0.5;
+    const lead = cubic([x0, y0], [x0, start[1]], [start[0] - dir * reachIn, start[1]], start);
+    const tail = cubic(end, [end[0] + dir * reachOut, end[1]], [x1, end[1]], [x1, y1]);
+    return [...lead, ...ink.slice(1), ...tail.slice(1)];
   }
 
   const sideX = (side, s) => (side ? s.width - s.center : s.center);
@@ -94,7 +145,7 @@
   function run(side, y0, y1, s) {
     const out = side ? 1 : -1;
     const cx = sideX(side, s);
-    const drop = s.loop ? Math.PI * 2 * s.loop * 0.45 : 0;
+    const drop = s.loop ? Math.PI * 2 * s.loop * LOOP_DRIFT : 0;
     const looped = drop > 0 && y1 - y0 > drop + 2 * s.half;
     const room = y1 - y0 - (looped ? drop : 0);
     const bends = Math.max(2, 2 * Math.round(room / (2 * s.half)));
@@ -112,10 +163,18 @@
   function build(m, s) {
     const segs = [];
     let side = 0, y = -10;   // starts just above the page, on the left
-    m.crossings.forEach(({ y: line, band }) => {
-      if (line - band < y + 2 * s.half || line + band > m.end - 2 * s.half) return;
+    m.crossings.forEach(({ id, y: line, band: gap }) => {
+      const teaser = window.cordWords && TEASERS[id];
+      // Around a word the cord leaves the margin earlier and rejoins it later (out in the margin, not over
+      // text), so it has the height to turn in and out of the word in wide, smooth arcs.
+      const band = teaser ? Math.max(gap, WORD_TURN) : gap;
+      const room = Math.min(2 * s.half, 120);   // shortest run between crossings (the bends squeeze to fit)
+      if (line - band < y + room || line + band > m.end - room) return;
       segs.push(...run(side, y, line - band, s));
-      segs.push({ pts: sweep(innerX(side, s), line - band, innerX(1 - side, s), line + band), y0: line - band, y1: line + band, grow: SWEEP_SCROLL });
+      const ends = [innerX(side, s), line - band, innerX(1 - side, s), line + band];
+      segs.push(teaser
+        ? { pts: teaserSweep(...ends, teaser, s, 2 * gap), y0: line - band, y1: line + band, grow: TEASER_SCROLL, word: true }
+        : { pts: sweep(...ends), y0: line - band, y1: line + band, grow: SWEEP_SCROLL });
       side = 1 - side;
       y = line + band;
     });
@@ -235,7 +294,7 @@
     svg.setAttribute('height', height);
     svg.setAttribute('viewBox', `0 0 ${m.width} ${height}`);
     lines.replaceChildren(...segs.map((seg) => {
-      seg.el = make('path', { d: smooth(seg.pts), pathLength: 1, 'stroke-dasharray': '1 1' });
+      seg.el = make('path', { d: smooth(seg.pts), pathLength: 1, 'stroke-dasharray': '1 1', ...(seg.word && { class: 'word' }) });
       return seg.el;
     }));
     shown = goal = reduce ? track.total : goalFromScroll();

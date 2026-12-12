@@ -34,6 +34,9 @@ Live: https://dana-automates.therondana65.workers.dev
 `index.html` (markup only) · `styles.css` · `main.js` · `privacy.html` (POPIA notice + #terms) ·
 `_headers` (strict CSP — keep JS/CSS external, no inline `<script>`/`style=`) · `robots.txt` · `sitemap.xml`.
 Promo videos live in `assets/video/` (H.264 720p, CRF 28, poster .webp, `preload="none"`).
+Only `/showcase/*` may load from outside: its CSP rule allows the GSAP CDN (cdn.jsdelivr.net) and Google Fonts.
+The local preview server ignores `_headers`. To test CSP, use a temporary page copy with the policy in a `<meta http-equiv="Content-Security-Policy">` tag.
+On `/showcase/`, GSAP's Flip and Draggable log 3 harmless "inline style" CSP warnings at load from their own setup checks. Leave them.
 
 ## Secrets — never in the repo
 - `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_URL` — auto-injected in the edge function.
