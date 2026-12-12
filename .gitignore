@@ -18,3 +18,10 @@ outputs/
 .nvm/
 *.pem
 *.key
+
+# Design-tool screenshots, reports and agent notes: local only, never published
+.claude/
+.hallmark/
+.impeccable/
+.taste-skill/
+CLAUDE.md
