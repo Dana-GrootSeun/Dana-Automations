@@ -1,6 +1,6 @@
 # Working automation examples
 
-These small Python tools demonstrate the core pattern behind Dana Automates:
+These small Python tools demonstrate the core pattern behind Side Mission Studio:
 
 ```text
 business export → validate and transform → useful result
