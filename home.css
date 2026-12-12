@@ -174,3 +174,17 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
 .ptile span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 15px; }
 .ptile i { position: absolute; right: 22px; top: 50%; translate: 0 -50%; font-style: normal; font-size: 22px; color: var(--cord); }
 @media (hover: hover) and (pointer: fine) { .ptile:hover { translate: 0 -4px; } }
+
+/* mission map: each checkpoint opens to show who does what */
+.trail .cp { position: relative; counter-increment: stop; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.trail .cp::before { content: counter(stop); position: absolute; left: -56px; top: 20px; width: 37px; height: 37px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--cord); color: var(--cord); font-weight: 700; }
+.trail .cp[open]::before { background: var(--cord); color: #fff; }
+.cp summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-right: 30px; position: relative; }
+.cp summary::-webkit-details-marker { display: none; }
+.cp summary::after { content: "+"; position: absolute; right: 0; top: 50%; translate: 0 -50%; font-size: 24px; line-height: 1; color: var(--cord); }
+.cp[open] summary::after { content: "−"; }
+.cp summary h3 { font-size: 19px; }
+.cp .when { font-size: 13px; font-weight: 600; color: var(--cord); background: rgba(255,255,255,.75); border: 1px solid #fff; border-radius: 99px; padding: 3px 11px; }
+.cp dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin-top: 14px; font-size: 15px; }
+.cp dt { font-weight: 700; color: var(--cord); }
+.cp dd { color: var(--ink-soft); }
