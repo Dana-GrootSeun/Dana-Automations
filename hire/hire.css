@@ -320,3 +320,5 @@ h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 .digest p { color: var(--soft); font-size: 14px; }
 .digest p + p { margin-top: 8px; }
 .digest b { display: block; color: var(--white); }
+/* 04: vertical concept ad with its own player */
+.film.vert video { aspect-ratio: 9 / 16; width: min(340px, 100%); height: auto; margin: 0 auto; border-radius: 14px; }
