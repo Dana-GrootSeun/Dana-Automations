@@ -165,3 +165,12 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
 .stat .num { margin: 0; font-size: 34px; font-weight: 800; line-height: 1; color: var(--cord); }
 .stat .lbl { margin-top: 8px; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
 .footnote { margin-top: 12px; }
+
+/* home: "What's slowing you down?" tiles linking to the problem pages */
+.ptiles { display: grid; gap: 12px; max-width: 760px; margin: 0 auto; }
+@media (min-width: 700px) { .ptiles { grid-template-columns: 1fr 1fr; } }
+.ptile { position: relative; display: block; padding: 20px 52px 20px 22px; border-radius: 22px; text-decoration: none; color: var(--ink); background: rgba(255,255,255,.7); border: 1px solid #fff; box-shadow: 0 14px 34px -22px rgba(22,76,140,.4); transition: translate .3s var(--pop); }
+.ptile b { display: block; font-size: 19px; }
+.ptile span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 15px; }
+.ptile i { position: absolute; right: 22px; top: 50%; translate: 0 -50%; font-style: normal; font-size: 22px; color: var(--cord); }
+@media (hover: hover) and (pointer: fine) { .ptile:hover { translate: 0 -4px; } }

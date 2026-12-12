@@ -1,0 +1,26 @@
+/* Problem pages (/solutions/...). Loaded after home.css, which gives the light sky look. */
+.solution nav .wrap { height: 72px; }
+.btn.small { padding: 9px 18px; font-size: 14px; }
+.solution main { padding: 40px 20px 90px; max-width: 760px; }
+.back { display: inline-block; color: var(--ink-soft); text-decoration: none; font-size: 14px; }
+.kicker { margin-top: 36px; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--cord); }
+.solution h1 { font-size: clamp(36px, 8vw, 58px); margin-top: 8px; }
+.solution h1 em { font-family: var(--serif); font-weight: 400; color: var(--cord); }
+.solution .sub { color: var(--ink-soft); font-size: 17px; margin-top: 12px; }
+.fixes { display: grid; gap: 14px; margin-top: 40px; }
+@media (min-width: 700px) { .fixes { grid-template-columns: 1fr 1fr; } }
+.fix { padding: 22px; border-radius: 22px; background: rgba(255,255,255,.7); border: 1px solid #fff; box-shadow: 0 14px 34px -22px rgba(22,76,140,.4); }
+.fix h2 { font-size: 19px; letter-spacing: -.01em; }
+.fix p { margin-top: 10px; font-size: 15px; line-height: 1.4; padding-left: 26px; position: relative; }
+.fix .was { color: var(--ink-soft); }
+.fix .was::before { content: "✕"; position: absolute; left: 0; color: #9aaabd; }
+.fix .now { color: var(--ink); font-weight: 600; }
+.fix .now::before { content: "✓"; position: absolute; left: 0; color: var(--cord); }
+.cta { text-align: center; margin-top: 56px; }
+.cta p { font-weight: 700; font-size: 20px; margin-bottom: 16px; }
+.more { position: static; margin-top: 64px; text-align: center; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.more p { color: var(--ink-soft); font-size: 14px; }
+.more div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.more a { padding: 9px 16px; border-radius: 99px; background: rgba(255,255,255,.7); border: 1px solid #fff; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; }
+.solution footer { padding: 28px 0; }
+.solution .legal { margin: 0; padding: 0 20px; border: 0; }
