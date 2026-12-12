@@ -113,14 +113,16 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
 
 /* ---------- side mission theme: sky, clouds, stamps, summit trail ---------- */
 .sky { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(#bddcff, #dcedff 45%, #f4f9ff); }
-.sky img { position: absolute; left: 0; width: 320px; height: auto; animation: cloud 90s linear infinite; }
-.sky img:nth-child(1) { top: 12%; }
-.sky img:nth-child(2) { top: 36%; width: 200px; opacity: .85; animation-duration: 130s; animation-delay: -70s; }
-.sky img:nth-child(3) { top: 58%; width: 420px; opacity: .8; animation-duration: 110s; animation-delay: -30s; }
-.sky img:nth-child(4) { top: 80%; width: 250px; animation-duration: 150s; animation-delay: -120s; }
-.sky img:nth-child(5) { top: 4%; width: 170px; opacity: .7; animation-duration: 170s; animation-delay: -40s; }
+.sky .cl { position: absolute; left: 0; width: var(--w); animation: cloud 90s linear infinite; }
+.sky .cl img { display: block; width: 100%; height: auto; }
+.sky .cl .ic { position: absolute; left: 50%; top: 56%; width: 16%; translate: -50% -50%; }
+.sky .cl:nth-child(1) { --w: 320px; top: 12%; }
+.sky .cl:nth-child(2) { --w: 200px; top: 36%; opacity: .85; animation-duration: 130s; animation-delay: -70s; }
+.sky .cl:nth-child(3) { --w: 400px; top: 58%; opacity: .9; animation-duration: 110s; animation-delay: -30s; }
+.sky .cl:nth-child(4) { --w: 270px; top: 80%; animation-duration: 150s; animation-delay: -120s; }
+.sky .cl:nth-child(5) { --w: 170px; top: 4%; opacity: .7; animation-duration: 170s; animation-delay: -40s; }
 @keyframes cloud { from { transform: translateX(-440px); } to { transform: translateX(100vw); } }
-@media (max-width: 760px) { .sky img { scale: .65; } }
+@media (max-width: 760px) { .sky .cl { width: calc(var(--w) * .65); } }
 
 /* "Done" stamp on finished work */
 .shot { position: relative; }
@@ -134,7 +136,7 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
 .trail .summit { display: flex; align-items: center; gap: 12px; padding-top: 24px; font-weight: 700; color: var(--cord); }
 .trail .summit svg { position: absolute; left: 8px; width: 28px; height: 36px; }
 .trail .climber { position: absolute; left: 5px; top: 24px; width: 27px; height: 17px; border: 3px solid var(--cord); background: #fff; border-radius: 99px; z-index: 1; transition: top .2s linear; }
-@media (prefers-reduced-motion: reduce) { .sky img { animation: none; transform: translateX(10vw); } .trail .climber { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sky .cl { animation: none; transform: translateX(10vw); } .trail .climber { transition: none; } }
 
 /* outcome cards: plain words, before and after */
 .pipeflow, .portrait .term { font-family: var(--sans); font-size: 15px; }

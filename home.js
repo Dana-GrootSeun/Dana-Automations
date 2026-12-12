@@ -89,3 +89,24 @@
   window.addEventListener('resize', climb);
   climb();
 })();
+
+// Clouds rise very slowly as you scroll. They wrap round off screen, so they never run out.
+(() => {
+  const sky = document.querySelector('.sky');
+  const clouds = [...sky.querySelectorAll('.cl')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const PAD = 200;
+  let frame = 0;
+  const place = () => {
+    frame = 0;
+    const range = sky.clientHeight + PAD * 2;
+    clouds.forEach((cloud) => {
+      const base = cloud.offsetTop;
+      const y = (((base + PAD - scrollY * cloud.dataset.speed) % range) + range) % range - PAD;
+      cloud.style.translate = `0 ${(y - base).toFixed(1)}px`;
+    });
+  };
+  addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(place); }, { passive: true });
+  addEventListener('resize', place);
+  place();
+})();
