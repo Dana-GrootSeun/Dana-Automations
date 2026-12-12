@@ -115,7 +115,7 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
 .sky { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(#bddcff, #dcedff 45%, #f4f9ff); }
 .sky .cl { position: absolute; left: 0; width: var(--w); animation: cloud 90s linear infinite; }
 .sky .cl img { display: block; width: 100%; height: auto; }
-.sky .cl .ic { position: absolute; left: 50%; top: 56%; width: 16%; translate: -50% -50%; }
+.sky .cl .ic { position: absolute; left: 50%; top: 60%; width: 20%; translate: -50% -50%; opacity: .8; }
 .sky .cl:nth-child(1) { --w: 320px; top: 12%; }
 .sky .cl:nth-child(2) { --w: 200px; top: 36%; opacity: .85; animation-duration: 130s; animation-delay: -70s; }
 .sky .cl:nth-child(3) { --w: 400px; top: 58%; opacity: .9; animation-duration: 110s; animation-delay: -30s; }
@@ -158,3 +158,10 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
 @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
 .no-intro .intro { display: none; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+
+/* about: four equal glass tiles, number on top, short label under it */
+.stats { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.stat { padding: 18px 18px 16px; border-radius: 20px; background: rgba(255,255,255,.6); border: 1px solid #fff; box-shadow: 0 12px 30px -20px rgba(22,76,140,.4); }
+.stat .num { margin: 0; font-size: 34px; font-weight: 800; line-height: 1; color: var(--cord); }
+.stat .lbl { margin-top: 8px; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
+.footnote { margin-top: 12px; }
