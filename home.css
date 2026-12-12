@@ -135,9 +135,7 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
 .trail .row2::before { content: counter(stop); position: absolute; left: -56px; top: 38px; width: 37px; height: 37px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--cord); color: var(--cord); font-weight: 700; }
 .trail .summit { display: flex; align-items: center; gap: 12px; padding-top: 24px; font-weight: 700; color: var(--cord); }
 .trail .summit svg { position: absolute; left: 8px; width: 28px; height: 36px; }
-.trail .climber { position: absolute; left: 5px; top: 24px; width: 27px; height: 17px; border: 3px solid var(--cord); background: #fff; border-radius: 99px; z-index: 1; transition: top .2s linear; }
-@media (prefers-reduced-motion: reduce) { .sky .cl { animation: none; transform: translateX(10vw); } .trail .climber { transition: none; } }
-
+@media (prefers-reduced-motion: reduce) { .sky .cl { animation: none; transform: translateX(10vw); } }
 /* outcome cards: plain words, before and after */
 .pipeflow, .portrait .term { font-family: var(--sans); font-size: 15px; }
 .pipeflow .node { white-space: normal; text-align: center; padding: 12px 16px; }
@@ -175,24 +173,39 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
 .ptile i { position: absolute; right: 22px; top: 50%; translate: 0 -50%; font-style: normal; font-size: 22px; color: var(--cord); }
 @media (hover: hover) and (pointer: fine) { .ptile:hover { translate: 0 -4px; } }
 
-/* mission map: each checkpoint opens to show who does what */
-.trail .cp { position: relative; counter-increment: stop; padding: 24px 0; border-bottom: 1px solid var(--line); }
-.trail .cp::before { content: counter(stop); position: absolute; left: -56px; top: 20px; width: 37px; height: 37px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--cord); color: var(--cord); font-weight: 700; }
-.trail .cp[open]::before { background: var(--cord); color: #fff; }
-.cp summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-right: 30px; position: relative; }
+/* mission map: the trail fills as you scroll; each stop lights up when the fill reaches it */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+.trail .fill { position: absolute; left: 17px; top: 24px; bottom: 46px; width: 3px; border-radius: 3px; background: var(--cord); transform-origin: top; transform: scaleY(0); will-change: transform; z-index: 0; }
+.trail .cp { position: relative; counter-increment: stop; border-bottom: 1px solid var(--line); }
+.trail .cp::before {
+  content: counter(stop); position: absolute; left: -56px; top: 18px; z-index: 1;
+  width: 37px; height: 37px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; border: 2px solid #9cc6ef; color: #6b8cad; font-weight: 700;
+  transform: scale(0.92);
+  transition: background-color 250ms var(--ease-out), border-color 250ms var(--ease-out), color 250ms var(--ease-out), transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.trail .cp.lit::before { background: var(--cord); border-color: var(--cord); color: #fff; transform: scale(1); }
+.cp summary { list-style: none; cursor: pointer; display: grid; gap: 2px; padding: 22px 40px 22px 0; position: relative; -webkit-tap-highlight-color: transparent; }
 .cp summary::-webkit-details-marker { display: none; }
-.cp summary::after { content: "+"; position: absolute; right: 0; top: 50%; translate: 0 -50%; font-size: 24px; line-height: 1; color: var(--cord); }
-.cp[open] summary::after { content: "−"; }
-.cp summary h3 { font-size: 19px; }
-.cp .when { font-size: 13px; font-weight: 600; color: var(--cord); background: rgba(255,255,255,.75); border: 1px solid #fff; border-radius: 99px; padding: 3px 11px; }
-.cp dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin-top: 14px; font-size: 15px; }
+.cp summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; margin-top: -7px;
+  border-right: 2px solid #8aa3bd; border-bottom: 2px solid #8aa3bd; transform: rotate(45deg);
+  transition: transform 220ms var(--ease-out);
+}
+.cp[open] summary::after { transform: translateY(4px) rotate(225deg); }
+.cp summary h3 { font-size: 19px; transition: transform 160ms var(--ease-out); }
+.cp summary:active h3 { transform: scale(0.98); }
+.cp .when { font-size: 14px; font-weight: 600; color: var(--cord); background: none; border: 0; padding: 0; }
+.cp .cpb { overflow: hidden; }
+.cp dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; padding: 0 0 22px; font-size: 15px; }
 .cp dt { font-weight: 700; color: var(--cord); }
 .cp dd { color: var(--ink-soft); }
-
-/* "Never miss a group chat" card: an example summary message */
-.digest { width: min(280px, 86%); padding: 16px 18px; border-radius: 18px 18px 18px 4px; background: #fff; box-shadow: 0 12px 28px -16px rgba(22, 76, 140, .5); font-size: 14px; line-height: 1.35; text-align: left; }
-.digest .dh { font-weight: 700; color: var(--cord); margin-bottom: 8px; }
-.digest p + p { margin-top: 8px; }
-.digest b { display: block; color: var(--ink); }
-.digest p:not(.dh) { color: var(--ink-soft); }
-.projects .project:nth-child(n+4) .shot::after { content: none; }
+.trail .summit .flag { fill: #b9d7f5; transform-box: fill-box; transform-origin: left center; transition: fill 300ms var(--ease-out); }
+.trail.done .summit .flag { fill: var(--cord); animation: wave 900ms ease-in-out 150ms; }
+@keyframes wave { 25% { transform: skewY(-10deg) scaleX(0.92); } 55% { transform: skewY(6deg); } 80% { transform: skewY(-3deg); } }
+.trail .summit { color: #6b8cad; transition: color 300ms var(--ease-out); }
+.trail.done .summit { color: var(--cord); }
+@media (prefers-reduced-motion: reduce) {
+  .trail .cp::before, .cp summary::after, .cp summary h3 { transition: none; }
+  .trail.done .summit .flag { animation: none; }
+}
