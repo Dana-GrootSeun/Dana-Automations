@@ -314,3 +314,9 @@ h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 .film video, .clip { background: #dcedff; }
 .shot { border-color: #fff; border-radius: 12px; }
 .wa-float { box-shadow: 0 10px 28px -8px rgba(13, 35, 64, 0.45); }
+/* 06: example WhatsApp summary */
+.digest { width: min(300px, 90%); margin: 0 auto; padding: 16px 18px; border-radius: 18px 18px 18px 4px; background: #fff; box-shadow: 0 12px 28px -16px rgba(22, 76, 140, 0.5); font-size: 14px; line-height: 1.35; }
+.digest .dh { font-weight: 700; color: var(--cord); margin-bottom: 8px; }
+.digest p { color: var(--soft); font-size: 14px; }
+.digest p + p { margin-top: 8px; }
+.digest b { display: block; color: var(--white); }

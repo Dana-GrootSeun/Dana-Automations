@@ -188,3 +188,11 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
 .cp dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin-top: 14px; font-size: 15px; }
 .cp dt { font-weight: 700; color: var(--cord); }
 .cp dd { color: var(--ink-soft); }
+
+/* "Never miss a group chat" card: an example summary message */
+.digest { width: min(280px, 86%); padding: 16px 18px; border-radius: 18px 18px 18px 4px; background: #fff; box-shadow: 0 12px 28px -16px rgba(22, 76, 140, .5); font-size: 14px; line-height: 1.35; text-align: left; }
+.digest .dh { font-weight: 700; color: var(--cord); margin-bottom: 8px; }
+.digest p + p { margin-top: 8px; }
+.digest b { display: block; color: var(--ink); }
+.digest p:not(.dh) { color: var(--ink-soft); }
+.projects .project:nth-child(n+4) .shot::after { content: none; }
