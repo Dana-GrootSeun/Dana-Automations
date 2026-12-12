@@ -1,0 +1,158 @@
+/* Home page only: bright white and light blue, with glass menus.
+   Loaded last. Remove this <link>, home.js and the markup marked "home" to undo. */
+:root, :root[data-cord="clay"], :root[data-cord="jacaranda"] {
+  color-scheme: light;
+  --bg: #f4f9ff; --white: #0d2340; --gray: #435a75; --gray-dim: #5a6f88;
+  --card: #fff; --card-2: #eef6ff; --cream: #fff; --cream-2: #f2f8ff;
+  --ink: #0d2340; --ink-soft: #435a75; --badge: #fff;
+  --cord: #1668c4; --cord-glow: #2f8fe8;
+  --line: rgba(22, 104, 196, .14); --border: rgba(22, 104, 196, .14); --border-strong: rgba(22, 104, 196, .3);
+  --serif: Georgia, "Times New Roman", serif;
+}
+body {
+  background:
+    radial-gradient(900px 700px at 8% 12%, #cfe8ff, transparent 70%),
+    radial-gradient(800px 700px at 100% 30%, #dff3ff, transparent 70%),
+    radial-gradient(900px 900px at 0 62%, #e3eeff, transparent 70%),
+    radial-gradient(900px 800px at 100% 85%, #d5ecff, transparent 70%),
+    var(--bg);
+}
+::selection { background: #bfe0ff; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, video:focus-visible { outline-color: var(--cord); }
+
+/* headings: the muted words become a blue serif italic */
+h2 .dim, h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--cord); letter-spacing: -.01em; }
+h1 .dim { color: inherit; }
+
+/* glass */
+.glass, nav, .hero .pill {
+  background: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.45));
+  -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 10px 30px -12px rgba(22, 76, 140, .25), inset 0 1px 0 #fff;
+}
+.hero .pill { color: var(--ink); }
+@media (hover: none) { nav { background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(14px) saturate(1.8); backdrop-filter: blur(14px) saturate(1.8); } }
+nav { border-width: 0 0 1px; }
+
+.btn { background: rgba(255,255,255,.7); }
+.btn.solid { background: var(--cord); border-color: var(--cord); color: #fff; box-shadow: 0 10px 24px -10px rgba(22,104,196,.7); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: #fff; border-color: var(--cord); }
+  .btn.solid:hover { background: #0f56a6; }
+  .project:hover .shot, .scard:hover, .step:hover, .plan:hover { box-shadow: 0 28px 50px -22px rgba(22,76,140,.35); }
+}
+.shot, .scard, .step, .plan, .qa, .portrait { box-shadow: 0 16px 40px -22px rgba(22,76,140,.35); }
+.shot { background: linear-gradient(160deg, #fff, #e6f2ff); }
+
+/* hero with a light Table Mountain skyline */
+.hero { background: url("assets/mountain.svg") center bottom / 100% 260px no-repeat; }
+.hero-logo { padding-bottom: 110px; }
+.hero-logo .tagline { color: var(--ink); }
+#smLogo .badge { filter: drop-shadow(0 18px 30px rgba(22,76,140,.18)); }
+
+.portrait { background: linear-gradient(160deg, #d8ecff, #fff); }
+.portrait .term { background: rgba(255,255,255,.85); border-color: var(--line); color: var(--ink); box-shadow: 0 16px 30px -16px rgba(22,76,140,.4); }
+.portrait .term .p, .pill .dot { color: var(--cord); }
+.clip video { box-shadow: 0 24px 50px -24px rgba(22,76,140,.45); }
+.contact .fluid { background: radial-gradient(ellipse 60% 45% at 30% 45%, #c4e2ff, transparent), radial-gradient(ellipse 55% 40% at 72% 58%, #d3efff, transparent); }
+footer { background: rgba(255,255,255,.55); }
+dialog.enquiry { box-shadow: 0 30px 90px rgba(13,35,64,.3); }
+dialog.enquiry::backdrop { background: rgba(13,35,64,.4); }
+dialog.enquiry .btn.solid { background: var(--cord); border-color: var(--cord); color: #fff; }
+.dialog-status.ok, dialog.enquiry .dialog-status.ok { color: #17703f; }
+
+/* stretchy highlight (top links and bottom tab bar) */
+.stretch { position: relative; isolation: isolate; }
+.stretch .blob {
+  position: absolute; top: 0; bottom: 0; left: 0; right: 100%; z-index: -1; border-radius: 99px; opacity: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(191,224,255,.75));
+  box-shadow: inset 0 1px 0 #fff, 0 4px 14px -4px rgba(22,104,196,.45);
+}
+.stretch .blob.on { opacity: 1; }
+.stretch .blob.ready { transition: left .45s cubic-bezier(.3,1.5,.5,1), right .2s ease-out, transform .25s ease; }
+.stretch .blob.ready.back { transition: left .2s ease-out, right .45s cubic-bezier(.3,1.5,.5,1), transform .25s ease; }
+nav .links { gap: 4px; }
+nav .links a { padding: 7px 14px; }
+nav .links a.current { color: var(--ink); }
+
+/* slide-in glass menu */
+.menu-btn { display: none; border: 1px solid var(--line); background: rgba(255,255,255,.7); color: var(--ink); border-radius: 99px; width: 44px; height: 44px; font: inherit; font-size: 20px; cursor: pointer; }
+dialog.menu {
+  margin: 0 0 0 auto; height: 100%; max-height: 100%; width: min(320px, 86vw); max-width: 100%;
+  padding: 24px; border-radius: 28px 0 0 28px; color: var(--ink);
+  translate: 100% 0; transition: translate .38s cubic-bezier(.22,1,.36,1), display .38s allow-discrete, overlay .38s allow-discrete;
+}
+dialog.menu[open] { translate: 0 0; }
+@starting-style { dialog.menu[open] { translate: 100% 0; } }
+dialog.menu::backdrop { background: rgba(13,35,64,.22); }
+.menu button { display: block; margin-left: auto; }
+.menu a { display: block; padding: 15px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 22px; }
+
+/* bottom tab bar, phones only */
+.tabbar { display: none; }
+@media (max-width: 860px) {
+  nav .links { display: none; }
+  .menu-btn { display: block; }
+  .tabbar {
+    display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; z-index: 40;
+    left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+    padding: 6px; border-radius: 99px; touch-action: none; isolation: isolate;
+  }
+  .tabbar a { text-align: center; padding: 12px 0; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; transition: scale .2s ease; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .tabbar a.lens { scale: 1.18; color: var(--cord); }
+  .tabbar .blob { top: 6px; bottom: 6px; }
+  .tabbar .blob.press { transform: scale(1.12, 1.3); }
+  footer { padding-bottom: 120px; }
+  .hero { background-size: 180% 200px; }
+  .hero-logo { padding-bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stretch .blob, dialog.menu, .tabbar a { transition: none !important; }
+}
+
+/* ---------- side mission theme: sky, clouds, stamps, summit trail ---------- */
+.sky { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(#bddcff, #dcedff 45%, #f4f9ff); }
+.sky img { position: absolute; left: 0; width: 320px; height: auto; animation: cloud 90s linear infinite; }
+.sky img:nth-child(1) { top: 12%; }
+.sky img:nth-child(2) { top: 36%; width: 200px; opacity: .85; animation-duration: 130s; animation-delay: -70s; }
+.sky img:nth-child(3) { top: 58%; width: 420px; opacity: .8; animation-duration: 110s; animation-delay: -30s; }
+.sky img:nth-child(4) { top: 80%; width: 250px; animation-duration: 150s; animation-delay: -120s; }
+.sky img:nth-child(5) { top: 4%; width: 170px; opacity: .7; animation-duration: 170s; animation-delay: -40s; }
+@keyframes cloud { from { transform: translateX(-440px); } to { transform: translateX(100vw); } }
+@media (max-width: 760px) { .sky img { scale: .65; } }
+
+/* "Done" stamp on finished work */
+.shot { position: relative; }
+.projects .shot::after { content: "DONE ✓"; position: absolute; top: 14px; right: 14px; rotate: 8deg; font-weight: 700; font-size: 13px; letter-spacing: .1em; color: var(--cord); border: 2px solid var(--cord); border-radius: 8px; padding: 3px 10px; }
+
+/* the four steps are checkpoints on a trail up to the summit */
+.trail { position: relative; padding-left: 56px; border: 0; counter-reset: stop; }
+.trail::before { content: ""; position: absolute; left: 17px; top: 24px; bottom: 46px; border-left: 3px dashed #7db9f2; }
+.trail .row2 { position: relative; counter-increment: stop; }
+.trail .row2::before { content: counter(stop); position: absolute; left: -56px; top: 38px; width: 37px; height: 37px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--cord); color: var(--cord); font-weight: 700; }
+.trail .summit { display: flex; align-items: center; gap: 12px; padding-top: 24px; font-weight: 700; color: var(--cord); }
+.trail .summit svg { position: absolute; left: 8px; width: 28px; height: 36px; }
+.trail .climber { position: absolute; left: 5px; top: 24px; width: 27px; height: 17px; border: 3px solid var(--cord); background: #fff; border-radius: 99px; z-index: 1; transition: top .2s linear; }
+@media (prefers-reduced-motion: reduce) { .sky img { animation: none; transform: translateX(10vw); } .trail .climber { transition: none; } }
+
+/* outcome cards: plain words, before and after */
+.pipeflow, .portrait .term { font-family: var(--sans); font-size: 15px; }
+.pipeflow .node { white-space: normal; text-align: center; padding: 12px 16px; }
+.pipeflow .a2 { color: var(--cord); font-size: 22px; }
+
+/* ---------- entrance: a line drawing of Table Mountain, then two clouds part.
+   Timing is CSS/SVG only, so it can never get stuck. ---------- */
+.intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; display: grid; place-items: center; background: linear-gradient(#cfe6ff, #f4f9ff); animation: intro-out .6s ease 1.9s forwards; }
+.intro .cord { width: min(300px, 72vw); height: auto; overflow: visible; animation: cord-out .5s cubic-bezier(.4,0,.2,1) 1.5s forwards; }
+.cord path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 6; }
+.cord .track { stroke: rgba(22,104,196,.12); }
+.cord .draw { stroke: var(--cord); }
+.intro img { position: absolute; bottom: 8%; width: 60vmax; max-width: none; height: auto; opacity: .9; animation: part 1.1s cubic-bezier(.5,0,.2,1) 1.5s forwards; }
+.intro .c1 { left: -28vmax; --x: -40vw; }
+.intro .c2 { right: -30vmax; bottom: 2%; --x: 40vw; }
+@keyframes part { to { transform: translateX(var(--x)); opacity: 0; } }
+@keyframes cord-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+.no-intro .intro { display: none; }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }

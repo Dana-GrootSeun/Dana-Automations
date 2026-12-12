@@ -1,0 +1,16 @@
+@font-face { font-family: "Outfit"; src: url("/assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; min-height: 100svh; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 24px; font-family: "Outfit", system-ui, sans-serif; color: #0d2340; background: linear-gradient(#bddcff, #dcedff 45%, #f4f9ff); }
+main { position: relative; z-index: 1; }
+.code { font-size: clamp(96px, 30vw, 200px); font-weight: 800; line-height: 1; color: #1668c4; animation: float 4s ease-in-out infinite alternate; }
+h1 { font-size: clamp(28px, 7vw, 44px); margin: 8px 0; }
+a { display: inline-block; margin-top: 28px; padding: 14px 30px; border-radius: 99px; background: #1668c4; color: #fff; font-weight: 600; text-decoration: none; }
+a:focus-visible { outline: 3px solid #0d2340; outline-offset: 4px; }
+.cloud { position: absolute; left: 0; width: 260px; animation: drift 80s linear infinite; }
+.one { top: 8%; }
+.two { top: 24%; width: 170px; animation-duration: 120s; animation-delay: -55s; }
+.three { bottom: 18%; width: 320px; animation-duration: 100s; animation-delay: -30s; }
+.ground { position: absolute; left: 0; bottom: 0; width: 100%; height: 200px; }
+@keyframes drift { from { transform: translateX(-340px); } to { transform: translateX(100vw); } }
+@keyframes float { to { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .code, .cloud { animation: none; } }
