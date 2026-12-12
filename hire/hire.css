@@ -254,3 +254,63 @@ h2 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-tra
 .wa-float:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) { .wa-float:hover { transform: translateY(-2px); } }
 main { padding-bottom: 72px; } /* room for the WhatsApp button */
+
+/* ---------- light sky theme, matching the main site. Delete from here down to go back to black. ---------- */
+@font-face { font-family: "Outfit"; src: url("/assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --bg: #f4f9ff; --card: rgba(255, 255, 255, 0.72);
+  --border: rgba(22, 104, 196, 0.14); --border-strong: rgba(22, 104, 196, 0.24);
+  --white: #0d2340; --gray: #5a6f88; --soft: #435a75; --mint: #1668c4; --cord: #1668c4;
+  --sans: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --glass-shadow: 0 14px 34px -22px rgba(22, 76, 140, 0.45);
+}
+body { background: var(--bg); }
+::selection { background: #bfe0ff; color: var(--white); }
+
+/* sky and drifting clouds behind everything */
+.sky { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(#bddcff, #dcedff 45%, #f4f9ff); }
+.sky .cl { position: absolute; left: 0; width: var(--w); animation: drift 110s linear infinite; }
+.sky .cl img { display: block; width: 100%; height: auto; }
+.sky .cl .ic { position: absolute; left: 50%; top: 60%; width: 20%; translate: -50% -50%; opacity: 0.8; }
+.sky .cl:nth-child(1) { --w: 300px; top: 10%; }
+.sky .cl:nth-child(2) { --w: 190px; top: 34%; opacity: 0.8; animation-duration: 150s; animation-delay: -80s; }
+.sky .cl:nth-child(3) { --w: 360px; top: 60%; opacity: 0.9; animation-duration: 130s; animation-delay: -40s; }
+.sky .cl:nth-child(4) { --w: 240px; top: 82%; animation-duration: 170s; animation-delay: -120s; }
+@keyframes drift { from { transform: translateX(-420px); } to { transform: translateX(100vw); } }
+@media (max-width: 760px) { .sky .cl { width: calc(var(--w) * 0.65); } }
+@media (prefers-reduced-motion: reduce) { .sky .cl { animation: none; transform: translateX(10vw); } }
+
+/* type */
+h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--cord); }
+.bar nav a, .avail, .caption, .certs, .cta p, .case p, .meta dd { color: var(--soft); }
+.bar nav .bar-action { background: var(--cord); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .bar nav .bar-action:hover { background: #0f56a6; } }
+
+/* showreel */
+.reel { background: #dcedff; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 50px -24px rgba(22, 76, 140, 0.5); }
+.sound { background: rgba(255, 255, 255, 0.88); color: var(--white); border-color: #fff; }
+.sound::after { box-shadow: 0 0 0 6px rgba(22, 104, 196, 0.3); }
+
+/* glass buttons and cards */
+.btn { background: var(--card); border-color: #fff; border-radius: 14px; box-shadow: var(--glass-shadow); }
+.btn.primary, .cbtn.primary { background: var(--cord); border-color: var(--cord); color: #fff; }
+.cbtn { border-color: rgba(22, 104, 196, 0.35); color: var(--white); background: rgba(255, 255, 255, 0.55); }
+@media (hover: hover) {
+  .btn:hover { border-color: var(--cord); }
+  .btn.primary:hover, .cbtn.primary:hover { background: #0f56a6; }
+  .cbtn:hover { background: #fff; }
+}
+.cta { background: var(--card); border-color: #fff; border-radius: 22px; box-shadow: var(--glass-shadow); padding: 24px 20px 4px; }
+.frame { background: rgba(255, 255, 255, 0.55); border-color: #fff; border-radius: 22px; box-shadow: var(--glass-shadow); }
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(22, 104, 196, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 104, 196, 0.07) 1px, transparent 1px);
+}
+.fig { color: var(--gray); }
+.tab { box-shadow: 0 18px 40px rgba(13, 35, 64, 0.28); }
+.film video, .clip { background: #dcedff; }
+.shot { border-color: #fff; border-radius: 12px; }
+.wa-float { box-shadow: 0 10px 28px -8px rgba(13, 35, 64, 0.45); }
