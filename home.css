@@ -25,13 +25,13 @@ h2 .dim, h1 em { font-family: var(--serif); font-style: italic; font-weight: 400
 h1 .dim { color: inherit; }
 
 /* glass */
-.glass, nav, .hero .pill {
+.glass, nav, .pill {
   background: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.45));
   -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8);
   border: 1px solid rgba(255,255,255,.9);
   box-shadow: 0 10px 30px -12px rgba(22, 76, 140, .25), inset 0 1px 0 #fff;
 }
-.hero .pill { color: var(--ink); }
+.pill { color: var(--ink); }
 @media (hover: none) { nav { background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(14px) saturate(1.8); backdrop-filter: blur(14px) saturate(1.8); } }
 nav { border-width: 0 0 1px; }
 
@@ -209,3 +209,12 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
   .trail .cp::before, .cp summary::after, .cp summary h3 { transition: none; }
   .trail.done .summit .flag { animation: none; }
 }
+
+/* ---------- cord trail: the logo's mouse follows you down the page (cord-trail.js) ---------- */
+.cord-trail { position: absolute; top: 0; left: 0; z-index: -1; pointer-events: none; }
+.cord-lines path { fill: none; stroke: var(--cord); stroke-opacity: .35; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cord-mouse { filter: drop-shadow(0 6px 8px rgba(22, 76, 140, .25)); }
+.cord-mouse .body { fill: #fff; stroke: var(--cord); stroke-width: 6.5; }
+.cord-mouse .line { fill: none; stroke: var(--cord); stroke-width: 4.8; stroke-linecap: round; }
+.cord-mouse .wheel { fill: var(--cord); }
+@media (max-width: 760px) { .cord-lines path { stroke-width: 2.2; } }
