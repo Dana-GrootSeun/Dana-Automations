@@ -58,7 +58,7 @@ nav { border-width: 0 0 1px; }
 .contact .fluid { background: radial-gradient(ellipse 60% 45% at 30% 45%, #c4e2ff, transparent), radial-gradient(ellipse 55% 40% at 72% 58%, #d3efff, transparent); }
 footer { background: rgba(255,255,255,.55); }
 dialog.enquiry { box-shadow: 0 30px 90px rgba(13,35,64,.3); }
-dialog.enquiry::backdrop { background: rgba(13,35,64,.4); }
+dialog.enquiry::backdrop { background: rgba(13,35,64,.4); -webkit-backdrop-filter: blur(6px) saturate(.8); backdrop-filter: blur(6px) saturate(.8); }
 dialog.enquiry .btn.solid { background: var(--cord); border-color: var(--cord); color: #fff; }
 .dialog-status.ok, dialog.enquiry .dialog-status.ok { color: #17703f; }
 
@@ -85,7 +85,7 @@ dialog.menu {
 }
 dialog.menu[open] { translate: 0 0; }
 @starting-style { dialog.menu[open] { translate: 100% 0; } }
-dialog.menu::backdrop { background: rgba(13,35,64,.22); }
+dialog.menu::backdrop { background: rgba(13,35,64,.22); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .menu button { display: block; margin-left: auto; }
 .menu a { display: block; padding: 15px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 22px; }
 
@@ -232,4 +232,20 @@ dialog.menu::backdrop { background: rgba(13,35,64,.22); }
 }
 @media (prefers-reduced-motion: reduce) {
   #services .btn[data-enquiry="Project enquiry"]:active, #clipify .btn.solid:active { transform: none; }
+}
+
+/* Stage the focus: the page behind a dialog fades and blurs in instead of snapping */
+dialog.enquiry::backdrop, dialog.menu::backdrop { transition: opacity .25s ease, overlay .25s allow-discrete, display .25s allow-discrete; }
+@starting-style { dialog.enquiry[open]::backdrop, dialog.menu[open]::backdrop { opacity: 0; } }
+
+/* Pulse to confirm: "Send request" turns green, swells once and sends out a ring */
+dialog.enquiry .btn.solid.sent { background: #17703f; border-color: #17703f; animation: sent-pulse .5s cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes sent-pulse {
+  0% { scale: 1; box-shadow: 0 0 0 0 rgba(23,112,63,.55); }
+  35% { scale: 1.06; }
+  100% { scale: 1; box-shadow: 0 0 0 12px rgba(23,112,63,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.enquiry .btn.solid.sent { animation: none; }
+  dialog.enquiry::backdrop, dialog.menu::backdrop { transition: none; }
 }

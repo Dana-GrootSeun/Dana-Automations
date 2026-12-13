@@ -53,18 +53,28 @@ if (marquee) {
   marquee.appendChild(copy);
 }
 
-// FAQ: one open at a time, state exposed via aria-expanded
+// FAQ: one open at a time, state exposed via aria-expanded.
+// The answer grows out of its own card (height + fade) instead of popping in.
+const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setAnswer(btn, open) {
+  const ans = document.getElementById(btn.getAttribute('aria-controls'));
+  btn.setAttribute('aria-expanded', String(open));
+  if (ans._anim) ans._anim.cancel();
+  if (calm() || !ans.animate) { ans.hidden = !open; return; }
+  if (open) ans.hidden = false;
+  const h = ans.scrollHeight;
+  ans.style.overflow = 'hidden';
+  const frames = open
+    ? [{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }]
+    : [{ height: `${h}px`, opacity: 1 }, { height: '0px', opacity: 0 }];
+  ans._anim = ans.animate(frames, { duration: open ? 260 : 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+  ans._anim.onfinish = () => { ans.style.overflow = ''; if (!open) ans.hidden = true; ans._anim = null; };
+}
 document.querySelectorAll('.qa button').forEach((btn) => {
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') === 'true';
-    document.querySelectorAll('.qa button[aria-expanded="true"]').forEach((b) => {
-      b.setAttribute('aria-expanded', 'false');
-      document.getElementById(b.getAttribute('aria-controls')).hidden = true;
-    });
-    if (!open) {
-      btn.setAttribute('aria-expanded', 'true');
-      document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
-    }
+    document.querySelectorAll('.qa button[aria-expanded="true"]').forEach((b) => setAnswer(b, false));
+    if (!open) setAnswer(btn, true);
   });
 });
 
@@ -129,6 +139,17 @@ Object.keys(CHECKS).forEach((name) => {
   form.elements[name].addEventListener('blur', recheck);
 });
 
+// Success pulse: the button itself confirms ("Sent ✓" + a ring), then goes back to normal
+function pulseSent(btn) {
+  const label = btn.dataset.label || btn.textContent;
+  btn.dataset.label = label;
+  btn.textContent = 'Sent ✓';
+  btn.classList.remove('sent'); void btn.offsetWidth; // restart the animation on repeat sends
+  btn.classList.add('sent');
+  clearTimeout(btn._reset);
+  btn._reset = setTimeout(() => { btn.textContent = label; btn.classList.remove('sent'); }, 2500);
+}
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   triedSubmit = true;
@@ -148,6 +169,7 @@ form.addEventListener('submit', async (event) => {
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
       setStatus("Got it. I'll reply within 24 hours. Thanks!", 'ok');
+      pulseSent(btn);
       form.reset();
       triedSubmit = false;
     } else {
