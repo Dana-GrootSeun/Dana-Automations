@@ -1,4 +1,4 @@
-# AGENTS.md — Dana Automations site
+# AGENTS.md — Side Mission Studio site
 
 Freelance site for Dana Theron (South Africa). Sells small-business admin automation (invoice
 reminders, reports, spreadsheets, scheduling) and promo videos. Static site +
@@ -14,7 +14,7 @@ Supabase backend for the contact form. Keep claims honest/early-stage; keep it c
 ## Deploy
 GitHub → Cloudflare Workers auto-deploys `main`. Flow: edit → commit → **Dana pushes via
 GitHub Desktop** → Cloudflare builds (~2 min) → hard-refresh (Ctrl+Shift+R).
-Live: https://dana-automates.therondana65.workers.dev
+Live: https://sidemissionstudio.co.za (workers.dev URL is switched off in wrangler.jsonc)
 
 ## Backend (Supabase, project ref `kcgfunowuvfovknqkmuc`, region eu-west-1)
 - Table `public.leads`: name,email,phone,service,details,status(new→contacted→quoted→won→lost),
@@ -22,7 +22,7 @@ Live: https://dana-automates.therondana65.workers.dev
   the edge function (service role, bypasses RLS). Don't add anon policies.
 - Edge function `submit-lead` (verify_jwt=false, public contact endpoint). Does: honeypot
   (`company` field) → validate email+details → rate limit 3/min/IP → insert → best-effort email
-  via Resend. CORS allowlist = the workers.dev origin.
+  via Resend. CORS allowlist = sidemissionstudio.co.za (workers.dev origin still listed, can be dropped).
 - Contact form in `index.html` POSTs to
   `https://kcgfunowuvfovknqkmuc.supabase.co/functions/v1/submit-lead`.
 - Notification email → therondana65@gmail.com (Resend's test sender only delivers to the Resend login,

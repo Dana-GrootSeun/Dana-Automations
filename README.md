@@ -45,8 +45,8 @@ The examples never send emails on their own. In a client project, the final send
 You need Python 3.11 or newer. No paid API and no extra packages.
 
 ```powershell
-git clone https://github.com/Dana-GrootSeun/Dana-Automations.git
-cd Dana-Automations
+git clone https://github.com/Dana-GrootSeun/side-mission-studio.git
+cd side-mission-studio
 python -m unittest discover -s tests -v
 ```
 

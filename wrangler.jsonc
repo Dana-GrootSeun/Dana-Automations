@@ -4,6 +4,10 @@
   "name": "dana-automates",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
+  // Serve only on the real domain: no dana-automates.*.workers.dev URL, no preview URLs.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "sidemissionstudio.co.za", "custom_domain": true }],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
