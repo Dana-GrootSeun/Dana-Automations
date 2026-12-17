@@ -55,36 +55,42 @@
   <div class="cl"><img src="/assets/cloud.svg" alt=""><img class="ic" src="/assets/doodle-mug.svg" alt=""></div>
 </div>
 
-<header class="bar">
-  <a class="wordmark" href="/">Dana Theron</a>
-  <nav aria-label="Page">
-    <a href="#work">Work</a>
-    <a href="Dana-Theron-CV.pdf" download>CV</a>
-    <a class="bar-action" href="mailto:therondana65@gmail.com?subject=Hi%20Dana">Email me</a>
-  </nav>
-</header>
+<!-- Flight path and paper plane, positioned by hire.js. Hidden for reduced motion. -->
+<svg id="flight" aria-hidden="true"><path class="ahead"/><path class="trail"/></svg>
+<svg id="plane" viewBox="0 0 48 48" aria-hidden="true">
+  <path d="M4 24 L44 6 L30 42 L23 28 Z" fill="#fff" stroke="#0d2340" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M44 6 L23 28 L20 38 L30 42" fill="#dbe8f8" stroke="#0d2340" stroke-width="2" stroke-linejoin="round"/>
+</svg>
 
-<section class="hero">
-  <div class="hero-wrap">
-    <h1>Dana Theron. <em>Websites, apps and promo videos.</em></h1>
-    <div class="hero-text">
-      <p class="lede">Looking for a full-time role as a developer or promo content creator. Proof below.</p>
-      <p class="avail">Available from January 2027 · Cape Town or remote · Open to startups &amp; creative teams</p>
-      <p class="certs">IBM AI Engineering Professional Certificate · Google AI Essentials</p>
-    </div>
-  </div>
+<nav class="pill" aria-label="Page">
+  <a href="#top">Dana</a>
+  <a href="#about">About</a>
+  <a href="#work">Work</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <h1 class="name" aria-label="Dana Theron">
+    <span class="word" aria-hidden="true"><span>D</span><span>A</span><span>N</span><span>A</span></span>
+    <span class="word" aria-hidden="true"><span>T</span><span>H</span><span>E</span><span>R</span><span>O</span><span id="plane-home">N</span></span>
+  </h1>
+  <p class="sub">Websites, apps <em>and</em> promo videos.</p>
+  <p class="badge">Available from January 2027 · Cape Town or remote</p>
+  <p class="certs">IBM AI Engineering Professional Certificate · Google AI Essentials</p>
+  <a class="hint" href="#about">Scroll ↓</a>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-h">
+  <p class="label">About me</p>
+  <h2 id="about-h">A life behind <b>the screen.</b></h2>
+  <p class="big" id="reveal">I build websites and apps, and make promo videos people actually watch. I'm looking for a full-time role as a developer or promo content creator, open to startups and creative teams.</p>
   <div class="reel">
     <video id="reel" src="showreel.mp4" poster="poster.jpg" muted loop playsinline preload="metadata" aria-label="Showreel by Dana Theron"></video>
     <button class="sound" id="sound" type="button" aria-pressed="false">Tap for sound</button>
   </div>
-  <div class="hero-wrap">
-    <p class="caption">Short showreel. Made 100% in code with AI, no video editor.</p>
-  </div>
-</section>
-
-<main>
-<div class="wrap top">
-
+  <p class="caption">Short showreel. Made 100% in code with AI, no video editor.</p>
   <div class="actions">
     <a class="btn primary full" href="dana-theron.vcf" download><svg aria-hidden="true"><use href="#i-add"/></svg>Save my contact</a>
     <a class="btn" href="mailto:therondana65@gmail.com?subject=Hi%20Dana"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
@@ -92,20 +98,100 @@
     <a class="btn" href="https://www.linkedin.com/in/danatheron" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
     <a class="btn" href="Dana-Theron-CV.pdf" download><svg aria-hidden="true"><use href="#i-dl"/></svg>Download CV</a>
   </div>
-
-</div>
+  <h3 class="do-h">What I'd do for your team</h3>
+  <ul class="do">
+    <li>Build and look after your website.</li>
+    <li>Build web apps and internal tools: stock, reports, dashboards.</li>
+    <li>Make launch films, ads and short-form clips about what you do.</li>
+  </ul>
+</section>
 
 <section class="work" id="work" aria-labelledby="work-h">
-  <h2 id="work-h">Proof, not promises</h2>
+  <div class="work-head">
+    <h2 id="work-h">Selected work.</h2>
+    <p>From an iPad stock app at a padel club to launch films made entirely in code. Tap a card for the full story.</p>
+  </div>
+  <div class="cards">
+    <button class="card" type="button" data-case="c1"><span class="ph"><img src="work/stock-prices.webp" alt="" width="866" height="600" loading="lazy" decoding="async"></span><span class="k">iPad app</span><span class="t">Stock system <i aria-hidden="true">↗</i></span></button>
+    <button class="card" type="button" data-case="c2"><span class="ph"><img src="work/opti-9.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span><span class="k">Promo film · 30s</span><span class="t">Opti launch <i aria-hidden="true">↗</i></span></button>
+    <button class="card" type="button" data-case="c3"><span class="ph"><img src="work/reel-opti-go.webp" alt="" loading="lazy" decoding="async"></span><span class="k">Reels · Shorts</span><span class="t">Short-form <i aria-hidden="true">↗</i></span></button>
+    <button class="card" type="button" data-case="c4"><span class="ph"><img src="work/adidas-concept.webp" alt="" loading="lazy" decoding="async"></span><span class="k">Concept ad · AI</span><span class="t">adidas padel <i aria-hidden="true">↗</i></span></button>
+    <button class="card" type="button" data-case="c5"><span class="ph"><img src="work/site-home.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="k">Live website</span><span class="t">Side Mission <i aria-hidden="true">↗</i></span></button>
+    <button class="card" type="button" data-case="c6"><span class="ph"><img src="/assets/work/dana-hq.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="k">Web app</span><span class="t">Dana HQ <i aria-hidden="true">↗</i></span></button>
+    <button class="card" type="button" data-case="c7"><span class="ph note"><b>Morning summary · 07:00</b>Team chat: Saturday shift now 9:00<br>Suppliers: invoice due Friday<br>Family: nothing that needs you</span><span class="k">Local assistant</span><span class="t">WhatsApp <i aria-hidden="true">↗</i></span></button>
+    <button class="card" type="button" data-case="c8"><span class="ph"><img src="work/team-hq-today.webp" alt="" width="866" height="600" loading="lazy" decoding="async"></span><span class="k">Demo dashboard</span><span class="t">Team HQ <i aria-hidden="true">↗</i></span></button>
+  </div>
+</section>
 
-  <!-- Each banner reads top to bottom: number + title, facts, then the visual, then the action. -->
+<section class="exp" id="experience" aria-labelledby="exp-h">
+  <p class="label">Work &amp; study</p>
+  <h2 id="exp-h">Experience.</h2>
+  <ol class="stops">
+    <li class="stop"><i class="dot" aria-hidden="true"></i>
+      <p class="when">Aug 2026 – Present</p>
+      <h3>Admin, Sales &amp; Customer Service</h3>
+      <p class="org">Virgin Active Padel Club, Lourensford</p>
+      <p>Front desk and sales, plus the stock system I built for the club.</p>
+      <p class="chips"><span>iPad app</span><span>Customer service</span></p>
+    </li>
+    <li class="stop"><i class="dot" aria-hidden="true"></i>
+      <p class="when">Jul 2026 – Jan 2027</p>
+      <h3>Freelance Web Developer</h3>
+      <p class="org">WeDesign</p>
+      <p>A new website for an architecture company.</p>
+      <p class="chips"><span>HTML</span><span>CSS</span><span>Own hosting</span></p>
+    </li>
+    <li class="stop"><i class="dot" aria-hidden="true"></i>
+      <p class="when">2026 – Present</p>
+      <h3>Freelance Video &amp; Automation</h3>
+      <p class="org">Dana Automates</p>
+      <p>Promo films, short-form clips and Python automations.</p>
+      <p class="chips"><span>Python</span><span>Premiere Pro</span><span>After Effects</span></p>
+    </li>
+    <li class="stop"><i class="dot" aria-hidden="true"></i>
+      <p class="when">2026</p>
+      <h3>Event Crew</h3>
+      <p class="org">Cape Epic</p>
+      <p>Event crew at the mountain bike stage race.</p>
+    </li>
+    <li class="stop"><i class="dot" aria-hidden="true"></i>
+      <p class="when">Guiding</p>
+      <h3>Tour Guide</h3>
+      <p class="org">International visitors</p>
+    </li>
+    <li class="stop"><i class="dot" aria-hidden="true"></i>
+      <p class="when">Studying</p>
+      <h3>Sports Management degree</h3>
+      <p class="org">2nd year · English &amp; Afrikaans</p>
+      <p class="chips"><span>IBM AI Engineering</span><span>Google AI Essentials</span></p>
+    </li>
+  </ol>
+</section>
 
-  <!-- 01: stock system. Screens are real iPad screenshots from the app (30 Oct 2026). -->
-  <article class="case feature">
-    <header class="case-head">
-      <p class="idx">01 / 08</p>
-      <h3>Stock system</h3>
-    </header>
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="contact-in">
+    <p class="label">Get in touch</p>
+    <h2 id="contact-h">Let's build something<em>.</em></h2>
+    <p>Hiring a developer or content creator? Send me a message.</p>
+    <div class="night-btns">
+      <a class="nb primary" href="mailto:therondana65@gmail.com?subject=Hi%20Dana"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+      <a class="nb" href="https://wa.me/27765606016?text=Hi%20Dana%2C%20I%20saw%20your%20hire%20page." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="nb" href="https://www.linkedin.com/in/danatheron" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
+      <a class="nb" href="Dana-Theron-CV.pdf" download><svg aria-hidden="true"><use href="#i-dl"/></svg>Download CV</a>
+    </div>
+    <div class="pad" id="pad"><span>Landed · Cape Town</span></div>
+  </div>
+  <footer class="foot"><span>Dana Theron · 2026</span><a href="#top">Back to top ↑</a></footer>
+</section>
+</main>
+
+<!-- Case details, opened from the work cards. Text unchanged from the previous layout. -->
+
+<!-- 01: stock system. Screens are real iPad screenshots from the app (30 Oct 2026). -->
+<dialog class="case-dialog" id="c1" aria-labelledby="c1-h">
+  <form method="dialog" class="x-form"><button class="x" type="submit" aria-label="Close">×</button></form>
+  <article class="case">
+    <header class="case-head"><p class="idx">01 / 08</p><h3 id="c1-h">Stock system</h3></header>
     <div class="case-info">
       <dl class="meta">
         <div><dt>Type</dt><dd>iPad app for the front desk, designed and built by me</dd></div>
@@ -121,83 +207,72 @@
         <img class="tab" src="work/stock-report.webp" alt="Saved daily stock check report, ready to share as an image or PDF" width="866" height="600" loading="lazy" decoding="async">
       </div>
     </figure>
-    <details class="more">
-      <summary class="cbtn primary"><span class="when-closed">View case</span><span class="when-open">Hide case</span></summary>
-      <div class="case-body">
-        <div class="stats">
-          <div><b>62</b><span>Items in the price list</span></div>
-          <div><b>11</b><span>Products in each stock check</span></div>
-          <div><b>2</b><span>Checks a day, morning and closing</span></div>
-        </div>
-        <div class="gcr">
-          <div><h4>The problem</h4><p>Stock at Virgin Active Lourensford was hard to keep track of, so I looked for a fix instead of working around it.</p></div>
-          <div><h4>What I built</h4><p>Staff count store and office stock for each product. The app adds them up and shows any difference against the till.</p></div>
-          <div><h4>The output</h4><p>Every check is saved with who did it and when, and can be shared as an image or PDF.</p></div>
-        </div>
+    <div class="case-body">
+      <div class="stats">
+        <div><b>62</b><span>Items in the price list</span></div>
+        <div><b>11</b><span>Products in each stock check</span></div>
+        <div><b>2</b><span>Checks a day, morning and closing</span></div>
       </div>
-    </details>
+      <div class="gcr">
+        <div><h4>The problem</h4><p>Stock at Virgin Active Lourensford was hard to keep track of, so I looked for a fix instead of working around it.</p></div>
+        <div><h4>What I built</h4><p>Staff count store and office stock for each product. The app adds them up and shows any difference against the till.</p></div>
+        <div><h4>The output</h4><p>Every check is saved with who did it and when, and can be shared as an image or PDF.</p></div>
+      </div>
+    </div>
   </article>
+</dialog>
 
-  <div class="pair">
-    <article class="case">
-      <header class="case-head">
-        <p class="idx">02 / 08</p>
-        <h3>Launch film for Opti</h3>
-      </header>
-      <div class="case-info">
-        <dl class="meta">
-          <div><dt>Type</dt><dd>Promo video · 30s · made in code with AI</dd></div>
-        </dl>
-        <p>A launch film for Opti's health and fitness range: the story, motion, product shots and sound, all made in code.</p>
-      </div>
-      <figure class="frame">
-        <figcaption class="fig">FIG. 02 · Promo film</figcaption>
-        <div class="strip" id="opti-strip">
-          <img src="work/opti-2.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
-          <img src="work/opti-9.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
-          <img src="work/opti-16.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
-          <img src="work/opti-24.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
-        </div>
-        <div class="film" id="opti-film" hidden>
-          <video src="opti-launch-film.mp4" poster="opti-poster.jpg" controls playsinline preload="none" aria-label="30-second launch film for Opti"></video>
-        </div>
-      </figure>
-      <button class="cbtn" type="button" id="opti-play">Watch the film</button>
-    </article>
-
-    <!-- Muted loops of Dana's own vertical reels, played only while on screen (hire.js). -->
-    <article class="case">
-      <header class="case-head">
-        <p class="idx">03 / 08</p>
-        <h3>Short-form videos</h3>
-      </header>
-      <div class="case-info">
-        <dl class="meta">
-          <div><dt>Type</dt><dd>TikTok, Reels, Shorts</dd></div>
-        </dl>
-        <p>Vertical videos I edit and animate, from product and padel promos to stream clips cut by an AI pipeline I set up.</p>
-      </div>
-      <figure class="frame frame-clips">
-        <figcaption class="fig">FIG. 03 · Short-form videos</figcaption>
-        <div class="clips">
-          <div class="clip"><video src="work/reel-opti-go.mp4" poster="work/reel-opti-go.webp" muted loop playsinline preload="none" aria-label="Vertical promo: Opti.GO Silly Season drink ad"></video><span class="tag">9:16 · 23s</span></div>
-          <div class="clip"><video src="work/clip-gold-don.mp4" poster="work/clip-gold-don.webp" muted loop playsinline preload="none" aria-label="Vertical stream clip: face cam on top, a hook asking if the first DON card is gold, then the gold reveal with word-by-word captions"></video><span class="tag">9:16 · 12s</span></div>
-          <div class="clip"><video src="work/reel-padel-tour.mp4" poster="work/reel-padel-tour.webp" muted loop playsinline preload="none" aria-label="Vertical promo: adidas Padel Tour launch animation"></video><span class="tag">9:16 · 31s</span></div>
-        </div>
-      </figure>
-      <a class="cbtn" href="/clipify/">See the clips</a>
-    </article>
-  </div>
-
+<dialog class="case-dialog" id="c2" aria-labelledby="c2-h">
+  <form method="dialog" class="x-form"><button class="x" type="submit" aria-label="Close">×</button></form>
   <article class="case">
-    <header class="case-head">
-      <p class="idx">04 / 08</p>
-      <h3>adidas padel concept ad</h3>
-    </header>
+    <header class="case-head"><p class="idx">02 / 08</p><h3 id="c2-h">Launch film for Opti</h3></header>
     <div class="case-info">
-      <dl class="meta">
-        <div><dt>Type</dt><dd>Concept ad, not commissioned · 9:16 · 25s · made with AI</dd></div>
-      </dl>
+      <dl class="meta"><div><dt>Type</dt><dd>Promo video · 30s · made in code with AI</dd></div></dl>
+      <p>A launch film for Opti's health and fitness range: the story, motion, product shots and sound, all made in code.</p>
+    </div>
+    <figure class="frame">
+      <figcaption class="fig">FIG. 02 · Promo film</figcaption>
+      <div class="strip" id="opti-strip">
+        <img src="work/opti-2.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+        <img src="work/opti-9.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+        <img src="work/opti-16.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+        <img src="work/opti-24.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+      </div>
+      <div class="film" id="opti-film" hidden>
+        <video src="opti-launch-film.mp4" poster="opti-poster.jpg" controls playsinline preload="none" aria-label="30-second launch film for Opti"></video>
+      </div>
+    </figure>
+    <button class="cbtn" type="button" id="opti-play">Watch the film</button>
+  </article>
+</dialog>
+
+<!-- Muted loops of Dana's own vertical reels, played only while on screen (hire.js). -->
+<dialog class="case-dialog" id="c3" aria-labelledby="c3-h">
+  <form method="dialog" class="x-form"><button class="x" type="submit" aria-label="Close">×</button></form>
+  <article class="case">
+    <header class="case-head"><p class="idx">03 / 08</p><h3 id="c3-h">Short-form videos</h3></header>
+    <div class="case-info">
+      <dl class="meta"><div><dt>Type</dt><dd>TikTok, Reels, Shorts</dd></div></dl>
+      <p>Vertical videos I edit and animate, from product and padel promos to stream clips cut by an AI pipeline I set up.</p>
+    </div>
+    <figure class="frame frame-clips">
+      <figcaption class="fig">FIG. 03 · Short-form videos</figcaption>
+      <div class="clips">
+        <div class="clip"><video src="work/reel-opti-go.mp4" poster="work/reel-opti-go.webp" muted loop playsinline preload="none" aria-label="Vertical promo: Opti.GO Silly Season drink ad"></video><span class="tag">9:16 · 23s</span></div>
+        <div class="clip"><video src="work/clip-gold-don.mp4" poster="work/clip-gold-don.webp" muted loop playsinline preload="none" aria-label="Vertical stream clip: face cam on top, a hook asking if the first DON card is gold, then the gold reveal with word-by-word captions"></video><span class="tag">9:16 · 12s</span></div>
+        <div class="clip"><video src="work/reel-padel-tour.mp4" poster="work/reel-padel-tour.webp" muted loop playsinline preload="none" aria-label="Vertical promo: adidas Padel Tour launch animation"></video><span class="tag">9:16 · 31s</span></div>
+      </div>
+    </figure>
+    <a class="cbtn" href="/clipify/">See the clips</a>
+  </article>
+</dialog>
+
+<dialog class="case-dialog" id="c4" aria-labelledby="c4-h">
+  <form method="dialog" class="x-form"><button class="x" type="submit" aria-label="Close">×</button></form>
+  <article class="case">
+    <header class="case-head"><p class="idx">04 / 08</p><h3 id="c4-h">adidas padel concept ad</h3></header>
+    <div class="case-info">
+      <dl class="meta"><div><dt>Type</dt><dd>Concept ad, not commissioned · 9:16 · 25s · made with AI</dd></div></dl>
       <p>A launch ad I made for adidas padel rackets. Every shot was generated with AI from my prompts and product photos, ending under Table Mountain.</p>
     </div>
     <figure class="frame grid-bg">
@@ -207,12 +282,12 @@
       </div>
     </figure>
   </article>
+</dialog>
 
-  <article class="case feature">
-    <header class="case-head">
-      <p class="idx">05 / 08</p>
-      <h3>Side Mission Studio</h3>
-    </header>
+<dialog class="case-dialog" id="c5" aria-labelledby="c5-h">
+  <form method="dialog" class="x-form"><button class="x" type="submit" aria-label="Close">×</button></form>
+  <article class="case">
+    <header class="case-head"><p class="idx">05 / 08</p><h3 id="c5-h">Side Mission Studio</h3></header>
     <div class="case-info">
       <dl class="meta">
         <div><dt>Type</dt><dd>My own small-business site</dd></div>
@@ -228,56 +303,54 @@
       <a class="cbtn" href="https://github.com/Dana-GrootSeun/side-mission-studio" target="_blank" rel="noopener">See the code</a>
     </div>
   </article>
+</dialog>
 
-  <div class="pair">
-    <article class="case">
-      <header class="case-head">
-        <p class="idx">06 / 08</p>
-        <h3>Dana HQ</h3>
-      </header>
-      <div class="case-info">
-        <dl class="meta">
-          <div><dt>Type</dt><dd>Web app for phone and PC, designed and built by me</dd></div>
-          <div><dt>Features</dt><dd>Weight, meals and gym tracking, a content plan, a daily inbox check, phone reminders</dd></div>
-        </dl>
-        <p>My own dashboard for the day. It runs on my own server and reminds me on my phone when something is due.</p>
+<dialog class="case-dialog" id="c6" aria-labelledby="c6-h">
+  <form method="dialog" class="x-form"><button class="x" type="submit" aria-label="Close">×</button></form>
+  <article class="case">
+    <header class="case-head"><p class="idx">06 / 08</p><h3 id="c6-h">Dana HQ</h3></header>
+    <div class="case-info">
+      <dl class="meta">
+        <div><dt>Type</dt><dd>Web app for phone and PC, designed and built by me</dd></div>
+        <div><dt>Features</dt><dd>Weight, meals and gym tracking, a content plan, a daily inbox check, phone reminders</dd></div>
+      </dl>
+      <p>My own dashboard for the day. It runs on my own server and reminds me on my phone when something is due.</p>
+    </div>
+    <figure class="frame">
+      <figcaption class="fig">FIG. 06 · Dana HQ, demo data</figcaption>
+      <img class="shot" src="/assets/work/dana-hq.webp" alt="Dana HQ dashboard showing weight progress, meals and daily habits, filled with demo data" width="960" height="600" loading="lazy" decoding="async">
+    </figure>
+  </article>
+</dialog>
+
+<dialog class="case-dialog" id="c7" aria-labelledby="c7-h">
+  <form method="dialog" class="x-form"><button class="x" type="submit" aria-label="Close">×</button></form>
+  <article class="case">
+    <header class="case-head"><p class="idx">07 / 08</p><h3 id="c7-h">WhatsApp summaries</h3></header>
+    <div class="case-info">
+      <dl class="meta">
+        <div><dt>Type</dt><dd>Private assistant that runs locally</dd></div>
+        <div><dt>Built</dt><dd>Set up on an open-source WhatsApp bridge, with my own morning and evening summaries</dd></div>
+      </dl>
+      <p>I set up a private WhatsApp assistant that reads my group chats and sends me a short summary twice a day, so I never miss a shift change or a request.</p>
+    </div>
+    <figure class="frame grid-bg">
+      <figcaption class="fig">FIG. 07 · Example summary</figcaption>
+      <div class="digest" aria-hidden="true">
+        <p class="dh">Morning summary · 07:00</p>
+        <p><b>Team chat</b>Saturday shift now starts at 9:00</p>
+        <p><b>Suppliers</b>Invoice due on Friday</p>
+        <p><b>Family</b>Nothing that needs you</p>
       </div>
-      <figure class="frame">
-        <figcaption class="fig">FIG. 06 · Dana HQ, demo data</figcaption>
-        <img class="shot" src="/assets/work/dana-hq.webp" alt="Dana HQ dashboard showing weight progress, meals and daily habits, filled with demo data" width="960" height="600" loading="lazy" decoding="async">
-      </figure>
-    </article>
+    </figure>
+  </article>
+</dialog>
 
-    <article class="case">
-      <header class="case-head">
-        <p class="idx">07 / 08</p>
-        <h3>WhatsApp summaries</h3>
-      </header>
-      <div class="case-info">
-        <dl class="meta">
-          <div><dt>Type</dt><dd>Private assistant that runs locally</dd></div>
-          <div><dt>Built</dt><dd>Set up on an open-source WhatsApp bridge, with my own morning and evening summaries</dd></div>
-        </dl>
-        <p>I set up a private WhatsApp assistant that reads my group chats and sends me a short summary twice a day, so I never miss a shift change or a request.</p>
-      </div>
-      <figure class="frame grid-bg">
-        <figcaption class="fig">FIG. 07 · Example summary</figcaption>
-        <div class="digest" aria-hidden="true">
-          <p class="dh">Morning summary · 07:00</p>
-          <p><b>Team chat</b>Saturday shift now starts at 9:00</p>
-          <p><b>Suppliers</b>Invoice due on Friday</p>
-          <p><b>Family</b>Nothing that needs you</p>
-        </div>
-      </figure>
-    </article>
-  </div>
-
-  <!-- 08: screens are from the Team HQ demo, made-up data. The Gmail step is a mock-up. -->
-  <article class="case feature">
-    <header class="case-head">
-      <p class="idx">08 / 08</p>
-      <h3>Business dashboard</h3>
-    </header>
+<!-- 08: screens are from the Team HQ demo, made-up data. The Gmail step is a mock-up. -->
+<dialog class="case-dialog" id="c8" aria-labelledby="c8-h">
+  <form method="dialog" class="x-form"><button class="x" type="submit" aria-label="Close">×</button></form>
+  <article class="case">
+    <header class="case-head"><p class="idx">08 / 08</p><h3 id="c8-h">Business dashboard</h3></header>
     <div class="case-info">
       <dl class="meta">
         <div><dt>Type</dt><dd>Demo dashboard, designed and built with AI, using a made-up company</dd></div>
@@ -293,43 +366,16 @@
         <img class="tab" src="work/team-hq-today.webp" alt="Today screen showing money owed by age and a list of what to do first" width="866" height="600" loading="lazy" decoding="async">
       </div>
     </figure>
-    <details class="more">
-      <summary class="cbtn primary"><span class="when-closed">See the workflow</span><span class="when-open">Hide the workflow</span></summary>
-      <div class="case-body">
-        <div class="gcr">
-          <div><h4>1. Emails come in</h4><p>New mail lands in one inbox with a short summary. In this demo the Gmail connection is a mock-up with sample emails.</p></div>
-          <div><h4>2. You check each one</h4><p>Add it as an enquiry, ignore it, or open the invoice it is about. Nothing is added without your click.</p></div>
-          <div><h4>3. The team works it</h4><p>Each enquiry gets an owner. Invoices and projects sit beside it, with the most urgent items listed first.</p></div>
-        </div>
+    <div class="case-body">
+      <div class="gcr">
+        <div><h4>1. Emails come in</h4><p>New mail lands in one inbox with a short summary. In this demo the Gmail connection is a mock-up with sample emails.</p></div>
+        <div><h4>2. You check each one</h4><p>Add it as an enquiry, ignore it, or open the invoice it is about. Nothing is added without your click.</p></div>
+        <div><h4>3. The team works it</h4><p>Each enquiry gets an owner. Invoices and projects sit beside it, with the most urgent items listed first.</p></div>
       </div>
-    </details>
-  </article>
-</section>
-
-<div class="wrap">
-
-  <h2>What I'd do for your team</h2>
-  <ul class="do">
-    <li>Build and look after your website.</li>
-    <li>Build web apps and internal tools: stock, reports, dashboards.</li>
-    <li>Make launch films, ads and short-form clips about what you do.</li>
-  </ul>
-
-  <section class="cta">
-    <h2>Let's talk</h2>
-    <p>Hiring a developer or content creator? Send me a message.</p>
-    <div class="actions">
-      <a class="btn primary" href="mailto:therondana65@gmail.com?subject=Hi%20Dana"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
-      <a class="btn" href="https://wa.me/27765606016?text=Hi%20Dana%2C%20I%20saw%20your%20hire%20page." target="_blank" rel="noopener"><svg class="wa" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
     </div>
-  </section>
+  </article>
+</dialog>
 
-  <div class="creds">
-    <div><b>Studying:</b> Sports Management degree (2nd year) · English &amp; Afrikaans</div>
-  </div>
-
-</div>
-</main>
 <a class="wa-float" href="https://wa.me/27765606016?text=Hi%20Dana%2C%20I%20saw%20your%20hire%20page." target="_blank" rel="noopener" aria-label="Chat with Dana on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp me</span></a>
 </body>
 </html>
