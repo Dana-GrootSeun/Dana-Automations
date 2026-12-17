@@ -205,18 +205,16 @@ main { position: relative; z-index: 1; }
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #9fb6d4; }
 
 /* cord trail: the logo's mouse follows you down the page (/cord-trail.js, same look as the home page).
-   The words between sections are set in Lobster (SIL Open Font License, Google Fonts), revealed as the mouse passes. */
-@font-face { font-family: "Lobster"; src: url("/assets/fonts/lobster.woff2") format("woff2"); font-display: swap; }
-.cord-script { fill: var(--ink); }
-.cord-script.light { fill: #e8f0ff; }   /* on the dark contact section */
+   The cord itself traces each hint. */
 .cord-trail { position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none; }   /* above main (z 1), so it shows over the dark contact section */
 .cord-lines path { fill: none; stroke: var(--blue); stroke-opacity: .35; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.cord-lines path.word { stroke: #0f56a6; stroke-opacity: .92; stroke-width: 4; filter: drop-shadow(0 2px 3px rgba(22, 76, 140, .18)); }
+.cord-lines path.word { stroke: #175998; stroke-opacity: .85; stroke-width: 2.6; }
+.cord-lines path.word.light { stroke: #c3e1ff; }
 .cord-mouse { filter: drop-shadow(0 6px 8px rgba(22, 76, 140, .25)); }
 .cord-mouse .body { fill: #fff; stroke: var(--blue); stroke-width: 6.5; }
 .cord-mouse .line { fill: none; stroke: var(--blue); stroke-width: 4.8; stroke-linecap: round; }
 .cord-mouse .wheel { fill: var(--blue); }
-@media (max-width: 760px) { .cord-lines path { stroke-width: 2.2; } .cord-lines path.word { stroke-width: 3.2; } }
+@media (max-width: 760px) { .cord-lines path { stroke-width: 2.2; } .cord-lines path.word { stroke-width: 2.1; } }
 
 /* case pop-ups */
 .case-dialog {
