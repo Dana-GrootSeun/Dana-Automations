@@ -8,6 +8,7 @@
   const SWEEP_SCROLL = 140;    // extra scroll given to each sweep, so the mouse glides across
   const LOOP_SCROLL = 50;      // and to each loop
   const TEASER_SCROLL = 280;   // and to each word or doodle, so you can watch it being written
+  const SCRIPT_SCROLL = 520;   // and to each font word, which the mouse traces letter by letter
   // What the cord writes in the gap just above each section (cord-words.js has the letters:
   // a c e h l m o, plus the doodles "stickman", "hips" and "detective"). Sections not listed get a plain sweep.
   const TEASERS = {
@@ -44,8 +45,9 @@
   make('rect', { class: 'wheel', x: 10, y: -5, width: 14, height: 10, rx: 5 }, mouse);
   sky.after(svg);
 
-  // Pages with <body data-cord-font="Lobster"> get their words set in that font, revealed left to right as the
-  // mouse runs along underneath them, instead of words drawn by the cord itself (cord-words.js).
+  // Pages with <body data-cord-font="Lobster"> get their words set in that font instead of the cord's own
+  // letters (cord-words.js). With the outlines from tools/cord_script.py (window.cordScript) the mouse traces
+  // each letter with the cord and the letter fills in behind it; without them the word is revealed left to right.
   const SCRIPT = document.body.dataset.cordFont;
   let ruler = null;
   function textWidth(word, size) {
@@ -179,6 +181,46 @@
     return { pts: [...lead, ...ink.slice(1), ...tail.slice(1)], y0, y1, grow: TEASER_SCROLL, script: { word, size, left, w, base, leadLen } };
   }
 
+  // The same word drawn by the cord: it comes in from its side, traces every letter's outline in turn,
+  // then heads out to the right-hand margin. Each letter fills in once its outline is done.
+  function outlineSweep(side, line, band, word, s) {
+    const font = window.cordScript[word];
+    const room = s.width - 2 * (s.center + s.amp) - 24;
+    const size = Math.min(band * 0.85, 76, (room * font.upm) / font.w);
+    const k = size / font.upm;
+    const left = (s.width - font.w * k) / 2, right = left + font.w * k;
+    const base = line + size * 0.3;
+    const top = base - size * 0.95;
+    const glyphs = font.glyphs.map((contours) => contours.map((c) => {
+      const pts = [];
+      for (let i = 0; i < c.length; i += 2) pts.push([left + c[i] * k, base + c[i + 1] * k]);
+      return pts;
+    }));
+    const ink = glyphs.flat(2);
+    const [first, end] = [ink[0], ink[ink.length - 1]];
+    const x0 = innerX(side, s), y0 = line - band;
+    const x1 = innerX(1, s), y1 = line + band;
+    const lead = side
+      ? through([[x0, y0], [(x0 + right) / 2, top - 14], [left - 20, top + size * 0.2], [first[0] - 16, first[1] - size * 0.15], first])
+      : cubic([x0, y0], [x0, first[1]], [first[0] - (first[0] - x0) * 0.5, first[1]], first);
+    const under = base + size * 0.35;
+    const tail = cubic(end, [Math.max(end[0], right) + 20, under], [x1, under], [x1, y1]);
+    const dist = (pts) => pts.reduce((sum, p, i) => sum + (i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
+    // distance along the cord where each letter's last outline ends (the jumps between outlines included)
+    const inkStart = dist(lead);
+    let at = inkStart, prev = first;
+    const fills = glyphs.map((contours) => {
+      contours.flat().forEach((p) => { at += Math.hypot(p[0] - prev[0], p[1] - prev[1]); prev = p; });
+      return { contours, end: at };
+    });
+    const total = at;
+    return {
+      pts: [...lead, ...ink.slice(1), ...tail.slice(1)], y0, y1, grow: SCRIPT_SCROLL,
+      parts: [{ pts: lead, from: 0, to: inkStart }, { pts: ink, from: inkStart, to: total, cls: 'ink', straight: true }, { pts: tail, from: total, to: total + dist(tail) }],
+      fills,
+    };
+  }
+
   const sideX = (side, s) => (side ? s.width - s.center : s.center);
   const innerX = (side, s) => sideX(side, s) + (side ? -s.amp : s.amp);
 
@@ -209,7 +251,8 @@
         const band = Math.max(gap, WORD_TURN);
         const room = Math.min(2 * s.half, 120);
         if (line - band < y + room || line + band > m.end - room) return;
-        segs.push(...run(side, y, line - band, s), scriptSweep(side, line, band, word, s));
+        const drawn = window.cordScript && window.cordScript[word];
+        segs.push(...run(side, y, line - band, s), (drawn ? outlineSweep : scriptSweep)(side, line, band, word, s));
         side = 1;
         y = line + band;
         return;
@@ -324,11 +367,18 @@
       seg.clip.setAttribute('width', open.toFixed(1));
     });
     track.segs.forEach((seg) => {
-      const shownPart = clamp((len - seg.start) / (seg.len || 1), 0, 1);
-      if (shownPart === seg.shown) return;
-      seg.shown = shownPart;
-      seg.el.setAttribute('visibility', shownPart > 0 ? 'visible' : 'hidden');
-      seg.el.setAttribute('stroke-dashoffset', (1 - shownPart).toFixed(4));
+      (seg.fills || []).forEach((f) => {
+        const on = len - seg.start >= f.end;
+        if (on !== f.on) f.el.classList.toggle('on', (f.on = on));
+      });
+      (seg.parts || [seg]).forEach((part) => {
+        const from = part.from || 0, to = part.to ?? seg.len;
+        const shownPart = clamp((len - seg.start - from) / (to - from || 1), 0, 1);
+        if (shownPart === part.shown) return;
+        part.shown = shownPart;
+        part.el.setAttribute('visibility', shownPart > 0 ? 'visible' : 'hidden');
+        part.el.setAttribute('stroke-dashoffset', (1 - shownPart).toFixed(4));
+      });
     });
   }
 
@@ -352,11 +402,18 @@
     svg.setAttribute('width', m.width);
     svg.setAttribute('height', height);
     svg.setAttribute('viewBox', `0 0 ${m.width} ${height}`);
-    lines.replaceChildren(...segs.map((seg) => {
-      seg.el = make('path', { d: smooth(seg.pts), pathLength: 1, 'stroke-dasharray': '1 1', ...(seg.word && { class: 'word' }) });
-      return seg.el;
+    lines.replaceChildren(...segs.flatMap((seg) => (seg.parts || [seg]).map((part) => {
+      const d = part.straight ? 'M' + part.pts.map(([x, y]) => `${f1(x)},${f1(y)}`).join('L') : smooth(part.pts);
+      const cls = part.cls || (seg.word && 'word');
+      part.el = make('path', { d, pathLength: 1, 'stroke-dasharray': '1 1', ...(cls && { class: cls }) });
+      return part.el;
+    })));
+    const letters = segs.flatMap((seg) => (seg.fills || []).map((f) => {
+      f.el = make('path', { class: 'cord-glyph', d: f.contours.map((c) => 'M' + c.map(([x, y]) => `${f1(x)},${f1(y)}`).join('L') + 'Z').join('') });
+      f.on = false;
+      return f.el;
     }));
-    words.replaceChildren(...segs.filter((seg) => seg.script).map((seg, i) => {
+    words.replaceChildren(...letters, ...segs.filter((seg) => seg.script).map((seg, i) => {
       const { word, size, left, base } = seg.script;
       const g = make('g', {});
       const clip = make('clipPath', { id: `cord-clip-${i}` }, g);

@@ -207,6 +207,11 @@ main { position: relative; z-index: 1; }
    The words between sections are set in Lobster (SIL Open Font License, Google Fonts), revealed as the mouse passes. */
 @font-face { font-family: "Lobster"; src: url("/assets/fonts/lobster.woff2") format("woff2"); font-display: swap; }
 .cord-script { fill: var(--ink); }
+/* the mouse traces each letter's outline (path.ink), then the letter fills in */
+.cord-lines path.ink { stroke: var(--ink); stroke-opacity: 1; stroke-width: 1.6; }
+.cord-glyph { fill: var(--ink); opacity: 0; transition: opacity .45s ease; }
+.cord-glyph.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cord-glyph { transition: none; } }
 .cord-trail { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; }
 .cord-lines path { fill: none; stroke: var(--blue); stroke-opacity: .35; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .cord-lines path.word { stroke: #0f56a6; stroke-opacity: .92; stroke-width: 4; filter: drop-shadow(0 2px 3px rgba(22, 76, 140, .18)); }
