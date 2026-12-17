@@ -155,28 +155,64 @@
     return [...lead, ...ink.slice(1), ...tail.slice(1)];
   }
 
-  // A font word centred on the line between two sections. The cord comes in from its side (round above the
-  // word when it starts on the right, so it never crosses the letters), runs along under the word left to right,
-  // then out to the right-hand margin. Always left to right, so the word appears the way it reads.
+  // A font phrase centred on the line between two sections. A short one sits on one line; a long one is split
+  // over two lines close together, and the cord zigzags: left to right under the first line, round the end,
+  // right to left under the second. Each line appears exactly as far as the mouse has got, with a soft edge,
+  // so the mouse looks like it is writing it. The cord leaves on the side it ends on.
   function scriptSweep(side, line, band, word, s) {
     const room = s.width - 2 * (s.center + s.amp) - 24;   // between the cord's two margins
-    const size = Math.min(band * 0.85, 76, (100 * room) / textWidth(word, 100));
-    const w = textWidth(word, size);
-    const left = (s.width - w) / 2, right = left + w;
-    const base = line + size * 0.3;          // the small letters sit centred on the line
-    const inkY = base + size * 0.32;         // the cord runs just under the tails of g and y
-    const top = base - size * 0.95;
+    const most = Math.min(band * 0.85, 76);
+    let rows = [word];
+    let size = Math.min(most, (100 * room) / textWidth(word, 100));
+    const parts = word.split(' ');
+    if (parts.length > 1 && size < most * 0.8) {
+      const splits = parts.slice(1).map((_, i) => [parts.slice(0, i + 1).join(' '), parts.slice(i + 1).join(' ')]);
+      const best = splits.reduce((a, b) => (Math.max(...b.map((r) => textWidth(r, 100))) < Math.max(...a.map((r) => textWidth(r, 100))) ? b : a));
+      const two = Math.min(band * 0.5, 76, (100 * room) / Math.max(...best.map((r) => textWidth(r, 100))));
+      if (two > size) { rows = best; size = two; }
+    }
+    const gapY = size * 1.4;                 // baseline to baseline: room for the cord between the lines
+    const lines = rows.map((text, i) => {
+      const w = textWidth(text, size);
+      const left = (s.width - w) / 2;
+      const base = line + size * 0.3 + (i - (rows.length - 1) / 2) * gapY;
+      return { text, w, left, right: left + w, base, inkY: base + size * 0.36, back: i % 2 === 1 };
+    });
+    const [a, b] = [lines[0], lines[lines.length - 1]];
+    const top = a.base - size * 0.95;
     const x0 = innerX(side, s), y0 = line - band;
-    const x1 = innerX(1, s), y1 = line + band;
+    const exit = rows.length % 2 ? 1 : 0;
+    const xe = innerX(exit, s), y1 = line + band;
     const lead = side
-      ? through([[x0, y0], [(x0 + right) / 2, top - 12], [left - 18, top + size * 0.2], [left - 22, inkY - size * 0.3], [left, inkY]])
-      : cubic([x0, y0], [x0, inkY], [left - (left - x0) * 0.5, inkY], [left, inkY]);
-    const n = Math.max(2, Math.ceil(w / STEP));
-    const ink = Array.from({ length: n + 1 }, (_, i) => [left + (w * i) / n, inkY]);
-    const tail = cubic([right, inkY], [right + (x1 - right) * 0.5, inkY], [x1, inkY], [x1, y1]);
-    let leadLen = 0;
-    for (let i = 1; i < lead.length; i++) leadLen += Math.hypot(lead[i][0] - lead[i - 1][0], lead[i][1] - lead[i - 1][1]);
-    return { pts: [...lead, ...ink.slice(1), ...tail.slice(1)], y0, y1, grow: TEASER_SCROLL, script: { word, size, left, w, base, leadLen } };
+      ? through([[x0, y0], [(x0 + a.right) / 2, top - 12], [a.left - 18, top + size * 0.2], [a.left - 22, a.inkY - size * 0.3], [a.left, a.inkY]])
+      : cubic([x0, y0], [x0, a.inkY], [a.left - (a.left - x0) * 0.5, a.inkY], [a.left, a.inkY]);
+    const across = (l) => {
+      const n = Math.max(2, Math.ceil(l.w / STEP));
+      return Array.from({ length: n + 1 }, (_, i) => [l.back ? l.right - (l.w * i) / n : l.left + (l.w * i) / n, l.inkY]);
+    };
+    const dist = (pts) => pts.reduce((sum, p, i) => sum + (i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
+    let pts = lead, at = dist(lead);
+    lines.forEach((l, i) => {
+      if (i) {   // round the end of the line above, down to the start of this one
+        const prev = lines[i - 1];
+        // as round as there is room for, without leaving the cord's margin
+        const edge = prev.back ? Math.min(prev.left, l.left) - innerX(0, s) : innerX(1, s) - Math.max(prev.right, l.right);
+        const r = clamp(edge, size * 0.25, size * 0.6);
+        const turn = prev.back
+          ? cubic([prev.left, prev.inkY], [prev.left - r, prev.inkY], [l.left - r, l.inkY], [l.left, l.inkY])
+          : cubic([prev.right, prev.inkY], [prev.right + r, prev.inkY], [l.right + r, l.inkY], [l.right, l.inkY]);
+        pts = pts.concat(turn.slice(1));
+        at += dist(turn);
+      }
+      const run = across(l);
+      l.from = at;
+      at += dist(run);
+      l.to = at;
+      pts = pts.concat(run.slice(1));
+    });
+    const end = pts[pts.length - 1];
+    const tail = cubic(end, [end[0] + (xe - end[0]) * 0.5, b.inkY], [xe, b.inkY], [xe, y1]);
+    return { pts: pts.concat(tail.slice(1)), y0, y1, grow: TEASER_SCROLL * rows.length, exit, script: { size, lines } };
   }
 
   const sideX = (side, s) => (side ? s.width - s.center : s.center);
@@ -209,8 +245,9 @@
         const band = Math.max(gap, WORD_TURN);
         const room = Math.min(2 * s.half, 120);
         if (line - band < y + room || line + band > m.end - room) return;
-        segs.push(...run(side, y, line - band, s), scriptSweep(side, line, band, word, s));
-        side = 1;
+        const sweep = scriptSweep(side, line, band, word, s);
+        segs.push(...run(side, y, line - band, s), sweep);
+        side = sweep.exit;
         y = line + band;
         return;
       }
@@ -316,12 +353,18 @@
     mouse.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) rotate(${angle.toFixed(1)}) scale(${track.scale})`);
     track.segs.forEach((seg) => {
       if (!seg.script) return;
-      const { size, w, left, leadLen } = seg.script;
-      const full = w + size * 0.4;
-      const open = len - seg.start <= leadLen ? 0 : len >= seg.start + seg.len ? full : clamp(x - left + size * 0.2, 0, full);
-      if (open === seg.revealed) return;
-      seg.revealed = open;
-      seg.clip.setAttribute('width', open.toFixed(1));
+      const { size, lines } = seg.script;
+      const soft = size * 0.7, pad = size * 0.35;   // the fading edge, and room for letters that lean out
+      const along = len - seg.start;
+      lines.forEach((l) => {
+        const open = clamp((along - l.from) / (l.to - l.from || 1), 0, 1) * l.w;
+        if (open === l.revealed) return;
+        l.revealed = open;
+        const width = open > 0 ? pad + open + soft : 0;
+        l.rect.setAttribute('x', f1(l.back ? l.right + pad - width : l.left - pad));
+        l.rect.setAttribute('width', f1(width));
+        l.stop.setAttribute('offset', width ? ((pad + open) / width).toFixed(3) : '0');
+      });
     });
     track.segs.forEach((seg) => {
       const shownPart = clamp((len - seg.start) / (seg.len || 1), 0, 1);
@@ -356,15 +399,21 @@
       seg.el = make('path', { d: smooth(seg.pts), pathLength: 1, 'stroke-dasharray': '1 1', ...(seg.word && { class: 'word' }) });
       return seg.el;
     }));
-    words.replaceChildren(...segs.filter((seg) => seg.script).map((seg, i) => {
-      const { word, size, left, base } = seg.script;
+    let n = 0;
+    words.replaceChildren(...segs.filter((seg) => seg.script).flatMap((seg) => seg.script.lines.map((l) => {
+      const { size } = seg.script;
+      const id = `cord-mask-${n++}`;
       const g = make('g', {});
-      const clip = make('clipPath', { id: `cord-clip-${i}` }, g);
-      seg.clip = make('rect', { x: (left - size * 0.2).toFixed(1), y: (base - size * 1.3).toFixed(1), width: 0, height: (size * 2).toFixed(1) }, clip);
-      seg.revealed = -1;
-      make('text', { class: 'cord-script', x: left.toFixed(1), y: base.toFixed(1), 'font-size': size.toFixed(1), 'font-family': `"${SCRIPT}", cursive`, 'clip-path': `url(#cord-clip-${i})` }, g).textContent = word;
+      const fade = make('linearGradient', { id: `${id}-fade`, ...(l.back ? { x1: 1, x2: 0 } : { x1: 0, x2: 1 }), y1: 0, y2: 0 }, g);
+      make('stop', { offset: 0, 'stop-color': '#fff' }, fade);
+      l.stop = make('stop', { offset: 0, 'stop-color': '#fff' }, fade);
+      make('stop', { offset: 1, 'stop-color': '#fff', 'stop-opacity': 0 }, fade);
+      const mask = make('mask', { id, maskUnits: 'userSpaceOnUse', x: 0, y: f1(l.base - size * 1.3), width: m.width, height: f1(size * 2) }, g);
+      l.rect = make('rect', { x: 0, y: f1(l.base - size * 1.3), width: 0, height: f1(size * 2), fill: `url(#${id}-fade)` }, mask);
+      l.revealed = -1;
+      make('text', { class: 'cord-script', x: f1(l.left), y: f1(l.base), 'font-size': f1(size), 'font-family': `"${SCRIPT}", cursive`, mask: `url(#${id})` }, g).textContent = l.text;
       return g;
-    }));
+    })));
     shown = goal = reduce ? track.total : goalFromScroll();
     paint(shown);
   }
