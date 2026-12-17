@@ -256,6 +256,7 @@ h2 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-tra
 }
 .term .cmd { color: #79c0ff; }
 .term .ok { color: #7ee2a8; font-weight: 600; }
+@media (max-width: 600px) { .term { font-size: 12px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; } }
 
 .creds { border-top: 1px solid var(--border); padding-top: 20px; color: var(--gray); font-size: 13.5px; display: grid; gap: 6px; }
 .creds b { color: var(--white); font-weight: 600; }
