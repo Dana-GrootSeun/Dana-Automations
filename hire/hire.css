@@ -43,6 +43,7 @@ a { color: inherit; }
 .wordmark { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
 .bar nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
 .bar nav a { text-decoration: none; color: #a8a8a8; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 440px) { .bar nav { gap: 16px; } .bar nav a[href="#work"] { display: none; } } /* keeps the header on one line on small phones */
 .bar nav .bar-action { color: #000; background: var(--white); padding: 0 18px; border-radius: 999px; font-weight: 600; }
 @media (hover: hover) and (pointer: fine) {
   .bar nav a:not(.bar-action):hover { color: var(--white); }
