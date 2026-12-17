@@ -59,12 +59,15 @@
   function measure() {
     const width = document.documentElement.clientWidth;
     const gutter = Math.max(12, wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft));
-    const sections = [...document.querySelectorAll('main > section')];
+    // sections, plus any element inside one that asks for a word (the footer's "hire me")
+    const sections = [...document.querySelectorAll('main > section, main section [data-cord]')];
     // crossings happen in the padding between sections, where there is no text
     // A section's data-cord="words" picks what the cord writes above it (else the TEASERS list, else a plain sweep).
-    const crossings = sections.map((s) => ({ id: s.id, word: s.dataset.cord, y: pageTop(s), band: parseFloat(getComputedStyle(s).paddingTop) * 0.8 }));
+    const crossings = sections.map((s) => ({ id: s.id, word: s.dataset.cord, light: s.hasAttribute('data-cord-light'), y: pageTop(s), band: parseFloat(getComputedStyle(s).paddingTop) * 0.8 }));
     const last = sections[sections.length - 1];
-    return { width, gutter, crossings, end: pageTop(last) + last.offsetHeight * 0.6 };
+    // a word element at the very bottom: let the cord carry on a little past it
+    const end = last.matches('main > section') ? pageTop(last) + last.offsetHeight * 0.6 : pageTop(last) + last.offsetHeight + 100;
+    return { width, gutter, crossings, end };
   }
 
   // Everything scales with the empty space beside the content (wide on desktop, 20px on phones).
@@ -183,7 +186,8 @@
     const exit = b.back ? 0 : 1;
     const xe = innerX(exit, s), y1 = line + band;
     const start = a.back ? a.right : a.left;
-    const lead = cubic([x0, y0], [x0, a.inkY], [start + (x0 - start) * 0.5, a.inkY], [start, a.inkY]);
+    // quarter ellipses in and out (handles 0.55 of the way), so the cord bends round, never at a corner
+    const lead = cubic([x0, y0], [x0, y0 + (a.inkY - y0) * 0.55], [start + (x0 - start) * 0.55, a.inkY], [start, a.inkY]);
     const across = (l) => {
       const n = Math.max(2, Math.ceil(l.w / STEP));
       return Array.from({ length: n + 1 }, (_, i) => [l.back ? l.right - (l.w * i) / n : l.left + (l.w * i) / n, l.inkY]);
@@ -195,7 +199,7 @@
         const prev = lines[i - 1];
         // as round as there is room for, without leaving the cord's margin
         const edge = prev.back ? Math.min(prev.left, l.left) - innerX(0, s) : innerX(1, s) - Math.max(prev.right, l.right);
-        const r = clamp(edge, size * 0.25, size * 0.6);
+        const r = Math.max(size * 0.2, Math.min((l.inkY - prev.inkY) * 0.67, edge / 0.75));   // a half circle where there's room
         const turn = prev.back
           ? cubic([prev.left, prev.inkY], [prev.left - r, prev.inkY], [l.left - r, l.inkY], [l.left, l.inkY])
           : cubic([prev.right, prev.inkY], [prev.right + r, prev.inkY], [l.right + r, l.inkY], [l.right, l.inkY]);
@@ -209,7 +213,7 @@
       pts = pts.concat(run.slice(1));
     });
     const end = pts[pts.length - 1];
-    const tail = cubic(end, [end[0] + (xe - end[0]) * 0.5, b.inkY], [xe, b.inkY], [xe, y1]);
+    const tail = cubic(end, [end[0] + (xe - end[0]) * 0.55, b.inkY], [xe, b.inkY + (y1 - b.inkY) * 0.45], [xe, y1]);
     return { pts: pts.concat(tail.slice(1)), y0, y1, grow: TEASER_SCROLL * rows.length, exit, script: { size, lines } };
   }
 
@@ -238,12 +242,13 @@
   function build(m, s) {
     const segs = [];
     let side = 0, y = -10;   // starts just above the page, on the left
-    m.crossings.forEach(({ id, word, y: line, band: gap }) => {
+    m.crossings.forEach(({ id, word, light, y: line, band: gap }) => {
       if (SCRIPT && word) {
         const band = Math.max(gap, WORD_TURN);
         const room = Math.min(2 * s.half, 120);
         if (line - band < y + room || line + band > m.end - room) return;
         const sweep = scriptSweep(side, line, band, word, s);
+        sweep.script.light = light;
         segs.push(...run(side, y, line - band, s), sweep);
         side = sweep.exit;
         y = line + band;
@@ -329,7 +334,12 @@
 
   function goalFromScroll() {
     const { Q, L, total } = track;
-    const q = scrollY + innerHeight * MOUSE_AT;
+    // Near the bottom the mouse drops from 60% of the screen to the very bottom, so it still reaches
+    // the end of the cord (and anything written there) when the page can't scroll any further.
+    const maxScroll = document.documentElement.scrollHeight - innerHeight;
+    const near = innerHeight * 0.6;
+    const t = clamp((scrollY - (maxScroll - near)) / near, 0, 1);
+    const q = scrollY + innerHeight * (MOUSE_AT + (1 - MOUSE_AT) * t * t);
     if (q <= Q[0]) return 0;
     if (q >= Q[Q.length - 1]) return total;
     const i = below(Q, q);
@@ -414,7 +424,7 @@
       l.rect = make('rect', { x: 0, y: f1(l.base - size * 1.3), width: 0, height: f1(size * 2), fill: '#fff' }, mask);
       l.soft = make('rect', { x: 0, y: f1(l.base - size * 1.3), width: 0, height: f1(size * 2), fill: `url(#${id}-fade)` }, mask);
       l.revealed = -1;
-      make('text', { class: 'cord-script', x: f1(l.left), y: f1(l.base), 'font-size': f1(size), 'font-family': `"${SCRIPT}", cursive`, mask: `url(#${id})` }, g).textContent = l.text;
+      make('text', { class: seg.script.light ? 'cord-script light' : 'cord-script', x: f1(l.left), y: f1(l.base), 'font-size': f1(size), 'font-family': `"${SCRIPT}", cursive`, mask: `url(#${id})` }, g).textContent = l.text;
       return g;
     })));
     shown = goal = reduce ? track.total : goalFromScroll();
