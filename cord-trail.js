@@ -161,14 +161,14 @@
   // exactly as far as the mouse has got, fading in just behind it. The cord leaves on the side it ends on.
   function scriptSweep(side, line, band, word, s) {
     const room = s.width - 2 * (s.center + s.amp) - 24;   // between the cord's two margins
-    const most = Math.min(band * 0.85, 76);
+    const most = Math.min(band * 0.6, s.width < 600 ? 40 : 46);   // small: the words are a wink, not a headline
     let rows = [word];
     let size = Math.min(most, (100 * room) / textWidth(word, 100));
     const parts = word.split(' ');
     if (parts.length > 1 && size < most * 0.8) {
       const splits = parts.slice(1).map((_, i) => [parts.slice(0, i + 1).join(' '), parts.slice(i + 1).join(' ')]);
       const best = splits.reduce((a, b) => (Math.max(...b.map((r) => textWidth(r, 100))) < Math.max(...a.map((r) => textWidth(r, 100))) ? b : a));
-      const two = Math.min(band * 0.5, 76, (100 * room) / Math.max(...best.map((r) => textWidth(r, 100))));
+      const two = Math.min(most, band * 0.45, (100 * room) / Math.max(...best.map((r) => textWidth(r, 100))));
       if (two > size) { rows = best; size = two; }
     }
     const gapY = size * 1.4;                 // baseline to baseline: room for the cord between the lines
@@ -358,12 +358,15 @@
         const open = clamp((along - l.from) / (l.to - l.from || 1), 0, 1) * l.w;
         if (open === l.revealed) return;
         l.revealed = open;
-        // fully drawn up to a little behind the mouse, fading out to nothing where the mouse is
+        // solid up to a little behind the mouse, then a soft strip fading out to nothing where the mouse is.
+        // Only the rectangles move: Safari doesn't redraw a mask when its gradient's stops change.
         const full = open >= l.w;
-        const width = open > 0 ? pad + open + (full ? pad : 0) : 0;
-        l.rect.setAttribute('x', f1(l.back ? l.right + pad - width : l.left - pad));
-        l.rect.setAttribute('width', f1(width));
-        l.stop.setAttribute('offset', full ? '1' : width ? clamp((pad + open - soft) / width, 0, 1).toFixed(3) : '0');
+        const solid = full ? l.w + 2 * pad : open > 0 ? Math.max(0, pad + open - soft) : 0;
+        const fade = full || open <= 0 ? 0 : Math.min(soft, pad + open);
+        l.rect.setAttribute('x', f1(l.back ? l.right + pad - solid : l.left - pad));
+        l.rect.setAttribute('width', f1(solid));
+        l.soft.setAttribute('x', f1(l.back ? l.right + pad - solid - fade : l.left - pad + solid));
+        l.soft.setAttribute('width', f1(fade));
       });
     });
     track.segs.forEach((seg) => {
@@ -406,10 +409,10 @@
       const g = make('g', {});
       const fade = make('linearGradient', { id: `${id}-fade`, ...(l.back ? { x1: 1, x2: 0 } : { x1: 0, x2: 1 }), y1: 0, y2: 0 }, g);
       make('stop', { offset: 0, 'stop-color': '#fff' }, fade);
-      l.stop = make('stop', { offset: 0, 'stop-color': '#fff' }, fade);
       make('stop', { offset: 1, 'stop-color': '#fff', 'stop-opacity': 0 }, fade);
       const mask = make('mask', { id, maskUnits: 'userSpaceOnUse', x: 0, y: f1(l.base - size * 1.3), width: m.width, height: f1(size * 2) }, g);
-      l.rect = make('rect', { x: 0, y: f1(l.base - size * 1.3), width: 0, height: f1(size * 2), fill: `url(#${id}-fade)` }, mask);
+      l.rect = make('rect', { x: 0, y: f1(l.base - size * 1.3), width: 0, height: f1(size * 2), fill: '#fff' }, mask);
+      l.soft = make('rect', { x: 0, y: f1(l.base - size * 1.3), width: 0, height: f1(size * 2), fill: `url(#${id}-fade)` }, mask);
       l.revealed = -1;
       make('text', { class: 'cord-script', x: f1(l.left), y: f1(l.base), 'font-size': f1(size), 'font-family': `"${SCRIPT}", cursive`, mask: `url(#${id})` }, g).textContent = l.text;
       return g;
