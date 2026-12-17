@@ -60,3 +60,16 @@ sound.addEventListener("click", () => {
   if (reel.muted) unmute();
   else { reel.muted = true; show(); }
 });
+
+// Floating WhatsApp button steps aside while the page's own contact buttons are on screen,
+// so it never sits on top of them (it covered "WhatsApp" and "Download CV" on phones).
+const waFloat = document.querySelector(".wa-float");
+const contactRows = [...document.querySelectorAll(".actions")];
+if (waFloat && contactRows.length && "IntersectionObserver" in window) {
+  const visible = new Set();
+  const watch = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+    waFloat.classList.toggle("away", visible.size > 0);
+  });
+  contactRows.forEach((row) => watch.observe(row));
+}

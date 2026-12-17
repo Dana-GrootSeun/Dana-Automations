@@ -239,6 +239,24 @@ h2 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-tra
 .do { list-style: none; display: grid; margin-bottom: 48px; border-top: 1px solid var(--border); }
 .do li { font-size: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
 
+/* Closing section: offer and tools on the left, contact card on the right on wide screens. */
+.tools { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+.tools li { font-size: 14px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 8px; }
+@media (min-width: 960px) {
+  .wrap.end { max-width: 1240px; padding-left: var(--gutter); padding-right: var(--gutter); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 64px; align-items: start; }
+  .wrap.end .cta { position: sticky; top: 24px; }
+  .wrap.end .creds { grid-column: 1 / -1; }
+}
+
+/* 03: real terminal output from the Python automations */
+.term {
+  width: 100%; margin: 0; padding: 18px 20px; overflow-x: auto;
+  background: #0d1117; color: #c9d1d9; border-radius: 12px;
+  font: 13px/1.55 var(--mono); white-space: pre; text-align: left;
+}
+.term .cmd { color: #79c0ff; }
+.term .ok { color: #7ee2a8; font-weight: 600; }
+
 .creds { border-top: 1px solid var(--border); padding-top: 20px; color: var(--gray); font-size: 13.5px; display: grid; gap: 6px; }
 .creds b { color: var(--white); font-weight: 600; }
 
@@ -253,6 +271,10 @@ h2 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-tra
 .wa-float svg { width: 22px; height: 22px; }
 .wa-float:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) { .wa-float:hover { transform: translateY(-2px); } }
+/* Hidden while the contact buttons are on screen, so it never covers them (hire.js). */
+.wa-float { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease-out; }
+.wa-float.away { opacity: 0; pointer-events: none; transform: translateY(12px); }
+@media (prefers-reduced-motion: reduce) { .wa-float.away { transform: none; } }
 main { padding-bottom: 72px; } /* room for the WhatsApp button */
 
 /* ---------- light sky theme, matching the main site. Delete from here down to go back to black. ---------- */
