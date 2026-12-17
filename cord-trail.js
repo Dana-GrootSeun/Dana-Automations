@@ -22,7 +22,8 @@
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const pageTop = (el) => el.getBoundingClientRect().top + scrollY;
   const sky = document.querySelector('.sky');
-  const wrap = document.querySelector('main .wrap');
+  // The element whose left edge sets the empty margin the cord runs in. Pages can mark their own with data-cord-wrap.
+  const wrap = document.querySelector('[data-cord-wrap]') || document.querySelector('main .wrap');
   if (!sky || !wrap) return;
 
   const make = (tag, attrs, parent) => {
@@ -34,6 +35,7 @@
 
   const svg = make('svg', { class: 'cord-trail', 'aria-hidden': 'true', focusable: 'false' });
   const lines = make('g', { class: 'cord-lines' }, svg);
+  const words = make('g', { class: 'cord-words' }, svg);
   const mouse = make('g', { class: 'cord-mouse' }, svg);
   // Same mouse as the logo, drawn around 0,0 (where the cord plugs in), palm pointing along +x.
   make('rect', { class: 'body', x: 0, y: -25, width: 84, height: 50, rx: 25 }, mouse);
@@ -42,13 +44,25 @@
   make('rect', { class: 'wheel', x: 10, y: -5, width: 14, height: 10, rx: 5 }, mouse);
   sky.after(svg);
 
+  // Pages with <body data-cord-font="Lobster"> get their words set in that font, revealed left to right as the
+  // mouse runs along underneath them, instead of words drawn by the cord itself (cord-words.js).
+  const SCRIPT = document.body.dataset.cordFont;
+  let ruler = null;
+  function textWidth(word, size) {
+    if (!ruler) ruler = make('text', { class: 'cord-script', visibility: 'hidden', x: -9999, y: -9999, 'font-family': `"${SCRIPT}", cursive` }, svg);
+    ruler.setAttribute('font-size', size);
+    ruler.textContent = word;
+    return ruler.getComputedTextLength() || word.length * size * 0.45;
+  }
+
   // ---------- where the cord may go ----------
   function measure() {
     const width = document.documentElement.clientWidth;
     const gutter = Math.max(12, wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft));
     const sections = [...document.querySelectorAll('main > section')];
     // crossings happen in the padding between sections, where there is no text
-    const crossings = sections.map((s) => ({ id: s.id, y: pageTop(s), band: parseFloat(getComputedStyle(s).paddingTop) * 0.8 }));
+    // A section's data-cord="words" picks what the cord writes above it (else the TEASERS list, else a plain sweep).
+    const crossings = sections.map((s) => ({ id: s.id, word: s.dataset.cord, y: pageTop(s), band: parseFloat(getComputedStyle(s).paddingTop) * 0.8 }));
     const last = sections[sections.length - 1];
     return { width, gutter, crossings, end: pageTop(last) + last.offsetHeight * 0.6 };
   }
@@ -60,7 +74,7 @@
     const loop = Math.min(26, (center - amp - 6) / 2);
     return {
       width, center, amp,
-      letter: clamp(width / 50, 21, 30),      // height of a small handwritten letter (21 keeps it readable on phones)
+      letter: clamp(width / 34, 24, 42),      // height of a small handwritten letter (24 keeps it readable on phones)
       half: Math.max(70, amp * 3),            // distance from one bend to the next (long, soft bends)
       loop: loop >= 9 ? loop : 0,              // phones have no room for a loop
       scale: clamp((gutter - center - amp) / 25, 0.34, 0.6),
@@ -123,11 +137,14 @@
     const dir = x1 > x0 ? 1 : -1;
     const { width, points } = window.cordWords.shape(name);
     const doodle = window.cordWords.isDoodle(name) ? 1.5 : 1;   // stick men stand a bit taller than the words
-    const tall = Math.max(...points.map(([, v]) => v));
+    const top = Math.max(...points.map(([, v]) => v));
+    const bottom = Math.min(0, ...points.map(([, v]) => v));   // below 0 when a letter has a tail (g, y)
+    const tall = top - bottom;
     // At most 60% of the gap tall, and centred in it, so the cord has room above and below to turn smoothly.
-    const size = Math.min(s.letter * doodle, (s.width * 0.6) / width, (gap * 0.6) / tall);
+    // Long phrases may use up to 86% of the width, so they stay readable on phones.
+    const size = Math.min(s.letter * doodle, (s.width * (width > 12 ? 0.92 : 0.7)) / width, (gap * 0.6) / tall);
     const left = s.width / 2 - (width * size) / 2;
-    const base = (y0 + y1 + tall * size) / 2;
+    const base = (y0 + y1 + (top + bottom) * size) / 2;
     let ink = through(points.map(([u, v]) => [left + u * size, base - v * size]));
     if (dir < 0) ink = ink.reverse();
     const start = ink[0], end = ink[ink.length - 1];
@@ -136,6 +153,30 @@
     const lead = cubic([x0, y0], [x0, start[1]], [start[0] - dir * reachIn, start[1]], start);
     const tail = cubic(end, [end[0] + dir * reachOut, end[1]], [x1, end[1]], [x1, y1]);
     return [...lead, ...ink.slice(1), ...tail.slice(1)];
+  }
+
+  // A font word centred on the line between two sections. The cord comes in from its side (round above the
+  // word when it starts on the right, so it never crosses the letters), runs along under the word left to right,
+  // then out to the right-hand margin. Always left to right, so the word appears the way it reads.
+  function scriptSweep(side, line, band, word, s) {
+    const room = s.width - 2 * (s.center + s.amp) - 24;   // between the cord's two margins
+    const size = Math.min(band * 0.85, 76, (100 * room) / textWidth(word, 100));
+    const w = textWidth(word, size);
+    const left = (s.width - w) / 2, right = left + w;
+    const base = line + size * 0.3;          // the small letters sit centred on the line
+    const inkY = base + size * 0.32;         // the cord runs just under the tails of g and y
+    const top = base - size * 0.95;
+    const x0 = innerX(side, s), y0 = line - band;
+    const x1 = innerX(1, s), y1 = line + band;
+    const lead = side
+      ? through([[x0, y0], [(x0 + right) / 2, top - 12], [left - 18, top + size * 0.2], [left - 22, inkY - size * 0.3], [left, inkY]])
+      : cubic([x0, y0], [x0, inkY], [left - (left - x0) * 0.5, inkY], [left, inkY]);
+    const n = Math.max(2, Math.ceil(w / STEP));
+    const ink = Array.from({ length: n + 1 }, (_, i) => [left + (w * i) / n, inkY]);
+    const tail = cubic([right, inkY], [right + (x1 - right) * 0.5, inkY], [x1, inkY], [x1, y1]);
+    let leadLen = 0;
+    for (let i = 1; i < lead.length; i++) leadLen += Math.hypot(lead[i][0] - lead[i - 1][0], lead[i][1] - lead[i - 1][1]);
+    return { pts: [...lead, ...ink.slice(1), ...tail.slice(1)], y0, y1, grow: TEASER_SCROLL, script: { word, size, left, w, base, leadLen } };
   }
 
   const sideX = (side, s) => (side ? s.width - s.center : s.center);
@@ -163,8 +204,17 @@
   function build(m, s) {
     const segs = [];
     let side = 0, y = -10;   // starts just above the page, on the left
-    m.crossings.forEach(({ id, y: line, band: gap }) => {
-      const teaser = window.cordWords && TEASERS[id];
+    m.crossings.forEach(({ id, word, y: line, band: gap }) => {
+      if (SCRIPT && word) {
+        const band = Math.max(gap, WORD_TURN);
+        const room = Math.min(2 * s.half, 120);
+        if (line - band < y + room || line + band > m.end - room) return;
+        segs.push(...run(side, y, line - band, s), scriptSweep(side, line, band, word, s));
+        side = 1;
+        y = line + band;
+        return;
+      }
+      const teaser = window.cordWords && (word || TEASERS[id]);
       // Around a word the cord leaves the margin earlier and rejoins it later (out in the margin, not over
       // text), so it has the height to turn in and out of the word in wide, smooth arcs.
       const band = teaser ? Math.max(gap, WORD_TURN) : gap;
@@ -265,6 +315,15 @@
     const angle = (Math.atan2(ay - by, ax - bx) * 180) / Math.PI;
     mouse.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) rotate(${angle.toFixed(1)}) scale(${track.scale})`);
     track.segs.forEach((seg) => {
+      if (!seg.script) return;
+      const { size, w, left, leadLen } = seg.script;
+      const full = w + size * 0.4;
+      const open = len - seg.start <= leadLen ? 0 : len >= seg.start + seg.len ? full : clamp(x - left + size * 0.2, 0, full);
+      if (open === seg.revealed) return;
+      seg.revealed = open;
+      seg.clip.setAttribute('width', open.toFixed(1));
+    });
+    track.segs.forEach((seg) => {
       const shownPart = clamp((len - seg.start) / (seg.len || 1), 0, 1);
       if (shownPart === seg.shown) return;
       seg.shown = shownPart;
@@ -297,6 +356,15 @@
       seg.el = make('path', { d: smooth(seg.pts), pathLength: 1, 'stroke-dasharray': '1 1', ...(seg.word && { class: 'word' }) });
       return seg.el;
     }));
+    words.replaceChildren(...segs.filter((seg) => seg.script).map((seg, i) => {
+      const { word, size, left, base } = seg.script;
+      const g = make('g', {});
+      const clip = make('clipPath', { id: `cord-clip-${i}` }, g);
+      seg.clip = make('rect', { x: (left - size * 0.2).toFixed(1), y: (base - size * 1.3).toFixed(1), width: 0, height: (size * 2).toFixed(1) }, clip);
+      seg.revealed = -1;
+      make('text', { class: 'cord-script', x: left.toFixed(1), y: base.toFixed(1), 'font-size': size.toFixed(1), 'font-family': `"${SCRIPT}", cursive`, 'clip-path': `url(#cord-clip-${i})` }, g).textContent = word;
+      return g;
+    }));
     shown = goal = reduce ? track.total : goalFromScroll();
     paint(shown);
   }
@@ -310,6 +378,8 @@
   const later = () => { clearTimeout(timer); timer = setTimeout(render, 150); };
 
   render();
+  // Font words are measured, so measure again once the font has arrived.
+  if (SCRIPT && document.fonts) document.fonts.load(`40px "${SCRIPT}"`).then(render, () => {});
   // Rebuild when the page changes size: window resized, fonts loaded, an FAQ answer opened.
   new ResizeObserver(later).observe(document.body);
   if (!reduce) addEventListener('scroll', wake, { passive: true });

@@ -1,4 +1,5 @@
-/* /hire: one scroll story. Sky by day → night at "Let's build something". A paper plane (hire.js) flies the page. */
+/* /hire: one scroll story. Sky by day → night at "Let's build something". The logo's mouse (/cord-trail.js) rides down
+   the page and its cord writes a word in each gap between sections, so those gaps (section top padding) stay generous. */
 @font-face { font-family: "Outfit"; src: url("/assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   color-scheme: light;
@@ -69,7 +70,7 @@ main { position: relative; z-index: 1; }
 .hint { margin-top: 36px; font-size: 13px; color: var(--gray); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 
 /* about + showreel */
-.about { max-width: 760px; margin: 0 auto; padding: 120px var(--gutter) 100px; text-align: center; }
+.about { max-width: 760px; margin: 0 auto; padding: 180px var(--gutter) 110px; text-align: center; }
 .about h2, .work-head h2, .exp h2 { font-size: clamp(44px, 7vw, 88px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.92; }
 .about h2 { margin: 12px 0 26px; }
 .about h2 b { color: var(--soft); }
@@ -108,7 +109,7 @@ main { position: relative; z-index: 1; }
 .do li { font-size: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
 
 /* selected work: tilted photo cards */
-.work { max-width: 1180px; margin: 0 auto; padding: 100px var(--gutter) 140px; }
+.work { max-width: 1180px; margin: 0 auto; padding: 180px var(--gutter) 140px; }
 .work-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 50px; }
 .work-head p { max-width: 300px; color: var(--gray); font-size: 15px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 34px 26px; }
@@ -130,8 +131,8 @@ main { position: relative; z-index: 1; }
 .card .t { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .card .t i { font-style: normal; flex: 0 0 26px; height: 26px; border-radius: 50%; background: #dbe8f8; display: grid; place-items: center; font-size: 13px; }
 
-/* experience: stops along the flight path */
-.exp { max-width: 1100px; margin: 0 auto; padding: 80px var(--gutter) 160px; }
+/* experience: stops down a dotted line */
+.exp { max-width: 1100px; margin: 0 auto; padding: 180px var(--gutter) 160px; }
 .exp h2 { margin: 10px 0 60px; }
 .stops { list-style: none; }
 .stop { position: relative; width: min(46%, 440px); padding: 26px 0; margin-bottom: 80px; }
@@ -149,7 +150,7 @@ main { position: relative; z-index: 1; }
 .stop:nth-child(even) .dot { left: -38px; }
 
 /* contact: night falls */
-.contact { min-height: 100svh; display: flex; flex-direction: column; color: #fff; padding: 160px var(--gutter) calc(96px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(27, 49, 80, 0), var(--night1) 180px, var(--night2)); }
+.contact { min-height: 100svh; display: flex; flex-direction: column; color: #fff; padding: 220px var(--gutter) calc(96px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(27, 49, 80, 0), var(--night1) 180px, var(--night2)); }
 .contact-in { max-width: 1100px; width: 100%; margin: 0 auto; flex: 1; }
 .contact .label { color: #9fb6d4; }
 .contact h2 { font-size: clamp(56px, 11vw, 150px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.88; margin: 14px 0 26px; max-width: 9ch; }
@@ -165,17 +166,20 @@ main { position: relative; z-index: 1; }
 .nb.primary { background: #fff; color: var(--ink); border-color: #fff; }
 .nb:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) { .nb:not(.primary):hover { background: rgba(255, 255, 255, 0.1); } }
-.pad { position: relative; margin-top: 70px; height: 70px; border-bottom: 1px dashed rgba(255, 255, 255, 0.25); }
-.pad span { position: absolute; bottom: 8px; left: 0; font: 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #9fb6d4; }
-.foot { max-width: 1100px; width: 100%; margin: 30px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #9fb6d4; }
+.foot { max-width: 1100px; width: 100%; margin: 100px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #9fb6d4; }
 
-/* flight path + plane (drawn by hire.js) */
-#flight { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; overflow: visible; display: none; }
-#flight path { fill: none; stroke-linecap: round; }
-#flight .ahead { stroke: rgba(22, 104, 196, 0.4); stroke-width: 2; stroke-dasharray: 2 9; }
-#flight .trail { stroke: var(--blue); stroke-width: 2.5; }
-#plane { position: absolute; left: 0; top: 0; z-index: 30; width: 46px; height: 46px; pointer-events: none; will-change: transform; display: none; filter: drop-shadow(0 10px 8px rgba(13, 35, 64, 0.25)); }
-.js-motion #flight, .js-motion #plane { display: block; }
+/* cord trail: the logo's mouse follows you down the page (/cord-trail.js, same look as the home page).
+   The words between sections are set in Lobster (SIL Open Font License, Google Fonts), revealed as the mouse passes. */
+@font-face { font-family: "Lobster"; src: url("/assets/fonts/lobster.woff2") format("woff2"); font-display: swap; }
+.cord-script { fill: var(--ink); }
+.cord-trail { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; }
+.cord-lines path { fill: none; stroke: var(--blue); stroke-opacity: .35; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cord-lines path.word { stroke: #0f56a6; stroke-opacity: .92; stroke-width: 4; filter: drop-shadow(0 2px 3px rgba(22, 76, 140, .18)); }
+.cord-mouse { filter: drop-shadow(0 6px 8px rgba(22, 76, 140, .25)); }
+.cord-mouse .body { fill: #fff; stroke: var(--blue); stroke-width: 6.5; }
+.cord-mouse .line { fill: none; stroke: var(--blue); stroke-width: 4.8; stroke-linecap: round; }
+.cord-mouse .wheel { fill: var(--blue); }
+@media (max-width: 760px) { .cord-lines path { stroke-width: 2.2; } .cord-lines path.word { stroke-width: 3.2; } }
 
 /* case pop-ups */
 .case-dialog {
@@ -264,7 +268,6 @@ body.dialog-open { overflow: hidden; }
   .card .ph.note { font-size: 10.5px; padding: 8px; }
   .stop, .stop:nth-child(even) { width: auto; margin-left: 30px; margin-bottom: 40px; padding-right: 22px; }
   .stop .dot, .stop:nth-child(odd) .dot, .stop:nth-child(even) .dot { left: -27px; right: auto; }
-  #plane { width: 34px; height: 34px; }
   .clips { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .clip { width: 68%; justify-self: start; }
   .clip:nth-child(2) { justify-self: end; }
