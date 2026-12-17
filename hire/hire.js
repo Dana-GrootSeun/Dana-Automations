@@ -113,6 +113,9 @@ function startFlight() {
   // Waypoints: the N in the name → right of the about text → down the right margin past the cards
   // → through each experience dot → the landing strip. Smoothed into one curve.
   function buildPath() {
+    // Collapse the drawing first: it sits inside the page, so its old height would stop
+    // the page from ever measuring shorter (blank space at the bottom after a resize).
+    svg.setAttribute("height", 0);
     const W = document.documentElement.clientWidth;
     const H = document.documentElement.scrollHeight;
     svg.setAttribute("width", W);
