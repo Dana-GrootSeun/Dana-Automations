@@ -239,6 +239,19 @@ h2 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-tra
 .do { list-style: none; display: grid; margin-bottom: 48px; border-top: 1px solid var(--border); }
 .do li { font-size: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
 
+/* Experience: a simple list of roles, when on the left, role on the right on wide screens. */
+.exp { max-width: 1240px; margin: 0 auto 72px; padding: 0 var(--gutter); }
+.jobs { list-style: none; border-top: 1px solid var(--border-strong); }
+.jobs li { display: grid; gap: 6px; padding: 22px 0; border-bottom: 1px solid var(--border-strong); }
+.jobs .when { font: 13px/1.4 var(--mono); color: var(--gray); letter-spacing: 0.02em; }
+.jobs h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.jobs .where { font-weight: 600; color: var(--white); margin: 2px 0 6px; }
+.jobs p { color: var(--soft, #c4c4c4); font-size: 16px; line-height: 1.55; max-width: 62ch; }
+@media (min-width: 760px) {
+  .jobs li { grid-template-columns: 220px minmax(0, 1fr); column-gap: 32px; padding: 26px 0; }
+  .jobs .when { padding-top: 6px; }
+}
+
 /* Closing section: offer and tools on the left, contact card on the right on wide screens. */
 .tools { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
 .tools li { font-size: 14px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 8px; }
