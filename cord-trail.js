@@ -156,9 +156,9 @@
   }
 
   // A font phrase centred on the line between two sections. A short one sits on one line; a long one is split
-  // over two lines close together, and the cord zigzags: left to right under the first line, round the end,
-  // right to left under the second. Each line appears exactly as far as the mouse has got, with a soft edge,
-  // so the mouse looks like it is writing it. The cord leaves on the side it ends on.
+  // over two lines close together. The cord writes in the direction it arrives from (never looping round the
+  // words) and zigzags: across under the first line, round the end, back under the second. Each line appears
+  // exactly as far as the mouse has got, fading in just behind it. The cord leaves on the side it ends on.
   function scriptSweep(side, line, band, word, s) {
     const room = s.width - 2 * (s.center + s.amp) - 24;   // between the cord's two margins
     const most = Math.min(band * 0.85, 76);
@@ -176,16 +176,14 @@
       const w = textWidth(text, size);
       const left = (s.width - w) / 2;
       const base = line + size * 0.3 + (i - (rows.length - 1) / 2) * gapY;
-      return { text, w, left, right: left + w, base, inkY: base + size * 0.36, back: i % 2 === 1 };
+      return { text, w, left, right: left + w, base, inkY: base + size * 0.36, back: (i % 2 === 1) !== (side === 1) };
     });
     const [a, b] = [lines[0], lines[lines.length - 1]];
-    const top = a.base - size * 0.95;
     const x0 = innerX(side, s), y0 = line - band;
-    const exit = rows.length % 2 ? 1 : 0;
+    const exit = b.back ? 0 : 1;
     const xe = innerX(exit, s), y1 = line + band;
-    const lead = side
-      ? through([[x0, y0], [(x0 + a.right) / 2, top - 12], [a.left - 18, top + size * 0.2], [a.left - 22, a.inkY - size * 0.3], [a.left, a.inkY]])
-      : cubic([x0, y0], [x0, a.inkY], [a.left - (a.left - x0) * 0.5, a.inkY], [a.left, a.inkY]);
+    const start = a.back ? a.right : a.left;
+    const lead = cubic([x0, y0], [x0, a.inkY], [start + (x0 - start) * 0.5, a.inkY], [start, a.inkY]);
     const across = (l) => {
       const n = Math.max(2, Math.ceil(l.w / STEP));
       return Array.from({ length: n + 1 }, (_, i) => [l.back ? l.right - (l.w * i) / n : l.left + (l.w * i) / n, l.inkY]);
@@ -354,16 +352,18 @@
     track.segs.forEach((seg) => {
       if (!seg.script) return;
       const { size, lines } = seg.script;
-      const soft = size * 0.7, pad = size * 0.35;   // the fading edge, and room for letters that lean out
+      const soft = size * 0.45, pad = size * 0.35;   // the fading edge, and room for letters that lean out
       const along = len - seg.start;
       lines.forEach((l) => {
         const open = clamp((along - l.from) / (l.to - l.from || 1), 0, 1) * l.w;
         if (open === l.revealed) return;
         l.revealed = open;
-        const width = open > 0 ? pad + open + soft : 0;
+        // fully drawn up to a little behind the mouse, fading out to nothing where the mouse is
+        const full = open >= l.w;
+        const width = open > 0 ? pad + open + (full ? pad : 0) : 0;
         l.rect.setAttribute('x', f1(l.back ? l.right + pad - width : l.left - pad));
         l.rect.setAttribute('width', f1(width));
-        l.stop.setAttribute('offset', width ? ((pad + open) / width).toFixed(3) : '0');
+        l.stop.setAttribute('offset', full ? '1' : width ? clamp((pad + open - soft) / width, 0, 1).toFixed(3) : '0');
       });
     });
     track.segs.forEach((seg) => {
