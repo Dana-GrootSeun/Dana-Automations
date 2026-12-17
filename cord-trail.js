@@ -351,7 +351,19 @@
 
   render();
   // Rebuild when the page changes size: window resized, fonts loaded, an FAQ answer opened.
-  new ResizeObserver(later).observe(document.body);
+  // Skills rows change height immediately. Update the cord before the same
+  // frame paints, but still debounce continuous window-width changes.
+  let bodyWidth = document.body.offsetWidth;
+  new ResizeObserver(() => {
+    const width = document.body.offsetWidth;
+    if (lettering && width === bodyWidth) {
+      clearTimeout(timer);
+      render();
+    } else {
+      bodyWidth = width;
+      later();
+    }
+  }).observe(document.body);
   if (lettering && !reduce) addEventListener('resize', wake, { passive: true });
   if (!reduce) addEventListener('scroll', wake, { passive: true });
 })();
